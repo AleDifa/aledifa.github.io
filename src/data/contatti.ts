@@ -28,6 +28,13 @@ export const contatti = {
   indirizzo: ['Via del Poggio 2', 'Portonovo, Monte Conero (Ancona)'],
 };
 
-export const telHref = contatti.telefono ? `tel:${contatti.telefono.replace(/[^\d+]/g, '')}` : undefined;
+/** I social del piè di pagina (icone) e dei dati per Google */
+export const socials = [
+  { name: 'Facebook', icon: 'facebook', href: contatti.facebook },
+  { name: 'Instagram', icon: 'instagram', href: contatti.instagram },
+  { name: 'YouTube', icon: 'youtube', href: contatti.youtube },
+];
+
+export const telHref =contatti.telefono ? `tel:${contatti.telefono.replace(/[^\d+]/g, '')}` : undefined;
 export const mailHref = contatti.email ? `mailto:${contatti.email}` : undefined;
 export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contatti.indirizzo.join(', '))}`;

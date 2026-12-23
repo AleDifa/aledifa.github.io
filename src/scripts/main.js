@@ -98,37 +98,6 @@
     target.focus({ preventScroll: true });
   });
 
-  /* ----------- 3. Footer: le parole si alternano in loop -----------
-     Ogni 3 secondi le parole cambiano, senza animazione:
-     "Equilibrio Calma Respiro" -> "Nina Yoga Ancona" -> "Equilibrio Calma Respiro"...
-     Si vede solo la parola con la classe is-in. La larghezza di ogni parola
-     segue quella visibile, cosi' anche le // restano al loro posto.
-     Il giro parte solo quando la scritta e' sullo schermo. */
-  const words = $('.words--footer');
-  const flips = $$('.flip', words);
-  const FACES = flips[0].children.length;
-  let face = 0, loop = null;
-
-  function sizeFlips() {
-    flips.forEach(f => { f.style.width = f.children[face].offsetWidth + 'px'; });
-  }
-  function turnWords() {
-    const next = (face + 1) % FACES;
-    flips.forEach(f => {
-      f.children[face].classList.remove('is-in');
-      f.children[next].classList.add('is-in');
-    });
-    face = next;
-    sizeFlips();
-  }
-  new IntersectionObserver(([e]) => {
-    clearInterval(loop);
-    loop = e.isIntersecting ? setInterval(turnWords, 3000) : null;
-  }).observe(words);
-  sizeFlips();
-  document.fonts.ready.then(sizeFlips);
-  addEventListener('resize', sizeFlips);
-
   /* ---------------- 4. Lezioni: le card degli stili ----------------
      "Scopri di più" apre il testo nascosto e diventa "Chiudi" */
   $$('.style-card__toggle').forEach(btn => {
@@ -138,6 +107,16 @@
       btn.setAttribute('aria-expanded', open);
       btn.textContent = open ? less : more;
     });
+  });
+
+  // Col dito (schermi senza mouse) non c'e' il "passarci sopra": il primo tocco sulla card
+  // fa comparire "Scopri di più" al centro, toccando fuori sparisce.
+  const styleCards = $$('.style-card');
+  const touch = matchMedia('(hover: none)');
+  document.addEventListener('click', e => {
+    if (!touch.matches || e.target.closest('.style-card__toggle')) return;
+    const card = e.target.closest('.style-card');
+    styleCards.forEach(c => c.classList.toggle('is-active', c === card && !c.classList.contains('is-active')));
   });
 
   // su telefono le card scorrono di lato: frecce tonde per andare avanti/indietro di una card

@@ -150,19 +150,7 @@ export const home = {
       alt: (hours: string, school: string) => `Certificato ${hours} di ${school} intestato a Nina Daniele`,
     },
 
-    contact: {
-      /* Footer: le parole giganti si alternano ogni 3 secondi, prima la riga 1 poi la 2 */
-      words: [
-        ['EQUILIBRIO', 'Calma', 'RESPIRO'],
-        ['NINA', 'Yoga', 'ANCONA'],
-      ],
-      title: 'Yoga tra il mare e il Conero',
-      cta: 'Prenota la tua lezione',
-      email: 'Email',
-      phone: 'Telefono',
-      hours: 'Orari',
-      where: 'Dove',
-    },
+    /* i testi del piè di pagina sono in src/i18n/ui.ts (footer), perché è uguale in tutte le pagine */
   },
 
   en: {
@@ -268,17 +256,5 @@ export const home = {
       alt: (hours: string, school: string) => `${hours} certificate from ${school}, issued to Nina Daniele`,
     },
 
-    contact: {
-      words: [
-        ['BALANCE', 'Calm', 'BREATH'],
-        ['NINA', 'Yoga', 'ANCONA'],
-      ],
-      title: 'Outdoor yoga, between the sea and the Conero',
-      cta: 'Book your first class',
-      email: 'Email',
-      phone: 'Phone',
-      hours: 'Hours',
-      where: 'Where',
-    },
   },
 };

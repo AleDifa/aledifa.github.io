@@ -3,8 +3,8 @@
    che sono in src/i18n/home.ts. I dati di contatto sono in src/data/contatti.ts. */
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
-import Todo from './Todo.astro';
-import { contatti, telHref, mailHref, mapsHref } from '../data/contatti';
+import SiteFooter from './SiteFooter.astro';
+import { contatti, socials, telHref } from '../data/contatti';
 import { home } from '../i18n/home';
 import { ui, localize, type Lang } from '../i18n/ui';
 
@@ -13,12 +13,6 @@ const { lang } = Astro.props;
 const t = home[lang];
 const fmt = new Intl.DateTimeFormat(ui[lang].locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const reviewsUrl = 'https://www.google.com/maps/search/?api=1&query=Nina+Yoga+Ancona';
-const orari = contatti.orari[lang];
-const socials = [
-  { name: 'Facebook', icon: 'facebook', href: contatti.facebook },
-  { name: 'Instagram', icon: 'instagram', href: contatti.instagram },
-  { name: 'YouTube', icon: 'youtube', href: contatti.youtube },
-];
 
 /* Dati strutturati per Google: chi e' Nina Yoga, dove si trova, orari e contatti.
    Si aggiornano da soli con i dati di src/data/contatti.ts.
@@ -95,12 +89,17 @@ const schema = {
           {t.lessons.styles.map((s, i) => (
             <li class="style-card" data-y={(0.2 + i * 0.06).toFixed(2)} data-fade="0.5">
               <figure><img src={s.src} width={s.w} height={s.h} loading="lazy" alt={s.alt} style={`object-position:${s.pos}`}></figure>
-              <h3>{s.name}</h3>
-              <p class="style-card__tag">{s.tagline}</p>
-              <div class="style-card__more" id={`stile-${s.id}`}>
-                <div><p>{s.more}</p></div>
+              <!-- testi sopra la foto, in basso: nome e frase breve (la descrizione lunga si apre con "Scopri di più") -->
+              <div class="style-card__body">
+                <h3>{s.name}</h3>
+                <p class="style-card__tag">{s.tagline}</p>
+                <div class="style-card__more" id={`stile-${s.id}`}>
+                  <div><p>{s.more}</p></div>
+                </div>
               </div>
-              <button class="style-card__toggle" type="button" aria-expanded="false" aria-controls={`stile-${s.id}`} data-less={t.lessons.less}>{t.lessons.more}</button>
+              <!-- "Scopri di più" al centro della foto: compare passandoci sopra col mouse o al primo tocco col dito.
+                   Aperta la descrizione diventa "Chiudi" e sale in alto. -->
+              <button class="glass style-card__toggle" type="button" aria-expanded="false" aria-controls={`stile-${s.id}`} data-less={t.lessons.less}>{t.lessons.more}</button>
             </li>
           ))}
         </ul>
@@ -228,79 +227,8 @@ const schema = {
 
   </main>
 
-  <!-- 7. CONTATTI = PIÈ DI PAGINA
-       In alto, su fondo chiaro: logo, frase, bottone e recapiti con le icone.
-       Sotto, un'onda scura e la grande scritta che si alterna ogni 3 secondi
-       (vedi main.js): "Equilibrio // Calma // Respiro", poi "Nina // Yoga // Ancona", e cosi' via.
-       Colori in style.css: --footer-light e --footer-dark. -->
-  <footer class="final" id="contatti">
-    <div class="final__top">
-      <div class="final__intro" data-y="0.25" data-fade="0.6">
-        <img src="/img/logo-white.png" width="177" height="115" loading="lazy" alt="Nina Yoga">
-        <h2 class="final__title">{t.contact.title}</h2>
-        <a class="pill" href={telHref}>{t.contact.cta}</a>
-      </div>
-
-      <div class="final__info" data-y="0.3" data-fade="0.6">
-        <address>
-          <ul class="contact-list">
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-              <div>
-                <p class="contact-list__label">{t.contact.where}</p>
-                <p class="contact-list__value"><a href={mapsHref} target="_blank" rel="noopener">{contatti.indirizzo.map(r => <span class="contact-list__line">{r}</span>)}</a></p>
-              </div>
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-              <div>
-                <p class="contact-list__label">{t.contact.phone}</p>
-                <p class="contact-list__value">{contatti.telefono ? <a href={telHref}>{contatti.telefono}</a> : <Todo label="telefono" />}</p>
-              </div>
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-              <div>
-                <p class="contact-list__label">{t.contact.email}</p>
-                <p class="contact-list__value">{contatti.email ? <a href={mailHref}>{contatti.email}</a> : <Todo label="email" />}</p>
-              </div>
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-              <div>
-                <p class="contact-list__label">{t.contact.hours}</p>
-                <p class="contact-list__value">{orari.length ? orari.map(o => <span class="contact-list__line">{o}</span>) : <Todo label="orari" />}</p>
-              </div>
-            </li>
-          </ul>
-        </address>
-        <!-- I social senza link (src/data/contatti.ts) si vedono ma non sono cliccabili -->
-        <ul class="socials">
-          {socials.map(s => (
-            <li>
-              {s.href
-                ? <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}><svg class="icon" aria-hidden="true"><use href={`#i-${s.icon}`}/></svg></a>
-                : <span aria-hidden="true"><svg class="icon"><use href={`#i-${s.icon}`}/></svg></span>}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
-    <!-- L'onda: bordo curvo dell'area scura -->
-    <svg class="final__shape" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 95C130 140 260 185 440 160C610 136 700 15 930 10C1130 6 1290 80 1440 135V200H0Z"/>
-    </svg>
-    <div class="final__dark">
-      <p class="words words--footer" aria-hidden="true" data-y="0.35">
-        <span><span class="flip">{t.contact.words.map((w, n) => <b class={n ? undefined : 'is-in'}>{w[0]}</b>)}</span></span>
-        <span><i class="slash">//</i></span>
-        <span><span class="flip flip--center">{t.contact.words.map((w, n) => <em class={n ? undefined : 'is-in'}>{w[1]}</em>)}</span></span>
-        <span><i class="slash">//</i></span>
-        <span><span class="flip flip--end">{t.contact.words.map((w, n) => <b class={n ? undefined : 'is-in'}>{w[2]}</b>)}</span></span>
-      </p>
-    </div>
-  </footer>
+  <!-- 7. CONTATTI = PIÈ DI PAGINA (uguale in tutte le pagine): vedi SiteFooter.astro -->
+  <SiteFooter />
 
   <script src="../scripts/main.js"></script>
 </Base>

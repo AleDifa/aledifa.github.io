@@ -1,23 +1,91 @@
 ---
-/* Piè di pagina delle pagine del blog.
-   (Quello della home, con i recapiti su fondo scuro, è nella sezione Contatti di Home.astro.) */
+/* Piè di pagina di tutte le pagine (home e blog), che e' anche la sezione Contatti.
+   In alto, sull'azzurro (il mare): logo e frase, link rapidi, stili di yoga e recapiti.
+   Sotto un'onda, sul verde (il Conero): la riga del copyright.
+   I recapiti sono in src/data/contatti.ts, i testi in src/i18n/ui.ts (footer)
+   e i nomi degli stili in src/i18n/home.ts. Colori in style.css (--footer-light, --footer-dark). */
 import Todo from './Todo.astro';
-import { contatti, mailHref } from '../data/contatti';
+import { contatti, socials, telHref, mailHref, mapsHref } from '../data/contatti';
 import { ui, getLang, localize } from '../i18n/ui';
+import { home as homeText } from '../i18n/home';
 
 const lang = getLang(Astro.url);
 const t = ui[lang];
+const f = t.footer;
 const home = localize(lang, '/');
+// sulla home i link restano nella pagina (#lezioni), dal blog tornano alla home (/#lezioni)
+const onHome = /^\/(en\/?)?$/.test(Astro.url.pathname);
+const to = (hash: string) => (onHome ? hash : `${home}${hash}`);
+const orari = contatti.orari[lang];
 const year = new Date().getFullYear();
+
+const quick = [
+  { href: to('#lezioni'), label: t.nav.lezioni },
+  { href: to('#media'), label: t.nav.media },
+  { href: to('#recensioni'), label: t.nav.recensioni },
+  { href: localize(lang, '/blog/'), label: t.nav.blog },
+];
+const styles = homeText[lang].lessons.styles;
 ---
-<footer class="site-footer">
-  <a href={home}><img src="/img/logo.png" width="177" height="115" alt={t.logoHome}></a>
-  <nav aria-label={t.footerLabel}>
-    <a href={`${home}#lezioni`}>{t.nav.lezioni}</a>
-    <a href={`${home}#media`}>{t.nav.media}</a>
-    <a href={localize(lang, '/blog/')}>{t.nav.blog}</a>
-    <a href={`${home}#contatti`}>{t.nav.contatti}</a>
-    {contatti.email ? <a href={mailHref}>{contatti.email}</a> : <Todo label="email" />}
-  </nav>
-  <p>© {year} Nina Yoga · {t.place}</p>
+<footer class="site-footer" id="contatti">
+  <div class="site-footer__cols">
+    <div class="site-footer__brand">
+      <a href={onHome ? '#home' : home}><img src="/img/logo-white.png" width="177" height="115" loading="lazy" alt={t.logoHome}></a>
+      <p>{f.about}</p>
+    </div>
+
+    <nav aria-labelledby="footer-quick">
+      <h2 id="footer-quick">{f.quick}</h2>
+      <ul class="site-footer__list">
+        {quick.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2>{f.classes}</h2>
+      <ul class="site-footer__list">
+        {styles.map(s => <li><a href={to('#lezioni')}>{s.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2>{f.contact}</h2>
+      <address>
+        <ul class="site-footer__list site-footer__contact">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <a href={mapsHref} target="_blank" rel="noopener">{contatti.indirizzo.map(r => <span>{r}</span>)}</a>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            {contatti.telefono ? <a href={telHref}>{contatti.telefono}</a> : <Todo label="telefono" />}
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            {contatti.email ? <a href={mailHref}>{contatti.email}</a> : <Todo label="email" />}
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            {orari.length ? <p>{orari.map(o => <span>{o}</span>)}</p> : <Todo label="orari" />}
+          </li>
+        </ul>
+      </address>
+      <!-- I social senza link (src/data/contatti.ts) si vedono ma non sono cliccabili -->
+      <ul class="socials">
+        {socials.map(s => (
+          <li>
+            {s.href
+              ? <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}><svg class="icon" aria-hidden="true"><use href={`#i-${s.icon}`}/></svg></a>
+              : <span aria-hidden="true"><svg class="icon"><use href={`#i-${s.icon}`}/></svg></span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <!-- L'onda: dall'azzurro al verde -->
+  <svg class="site-footer__wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 95C130 140 260 185 440 160C610 136 700 15 930 10C1130 6 1290 80 1440 135V200H0Z"/>
+  </svg>
+  <p class="site-footer__bottom">© {year} Nina Yoga · {t.place}. {f.rights}</p>
 </footer>
