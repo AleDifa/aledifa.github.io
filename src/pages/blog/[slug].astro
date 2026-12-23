@@ -1,0 +1,9 @@
+---
+import BlogPost from '../../components/BlogPost.astro';
+import { postsFor, slugOf } from '../../i18n/blog';
+
+export async function getStaticPaths() {
+  return (await postsFor('it')).map(post => ({ params: { slug: slugOf(post) }, props: { post } }));
+}
+---
+<BlogPost post={Astro.props.post} lang="it" />

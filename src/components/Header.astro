@@ -1,0 +1,63 @@
+---
+/* variant "hero": sopra il video della home, testi e logo bianchi.
+   variant "light": pagine su fondo chiaro (blog), testi scuri e logo a colori.
+   alt: indirizzo della stessa pagina nell'altra lingua (di solito si ricava da solo). */
+import { ui, getLang, localize, switchPath } from '../i18n/ui';
+
+interface Props {
+  variant?: 'hero' | 'light';
+  alt?: string;
+}
+const { variant = 'hero', alt = switchPath(Astro.url) } = Astro.props;
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const other = lang === 'it' ? 'en' : 'it';
+const onHome = variant === 'hero';
+const home = onHome ? '' : localize(lang, '/');
+const path = Astro.url.pathname;
+
+const links = [
+  { href: onHome ? '#home' : home, label: t.nav.home },
+  { href: `${home}#lezioni`, label: t.nav.lezioni },
+  { href: `${home}#media`, label: t.nav.media },
+  { href: `${home}#recensioni`, label: t.nav.recensioni },
+  { href: localize(lang, '/blog/'), label: t.nav.blog, current: path.includes('/blog') },
+  { href: `${home}#contatti`, label: t.nav.contatti },
+];
+---
+<header class:list={['header', !onHome && 'header--light']}>
+  <a class="logo" href={onHome ? '#home' : home}>
+    <img src={onHome ? '/img/logo-white.png' : '/img/logo.png'} width="177" height="115" alt="Nina Yoga">
+  </a>
+
+  <nav class="nav" id="nav" aria-label={t.navLabel}>
+    {links.map(l => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+
+  <div class="header__actions">
+    <!-- Cambio lingua: sul sito italiano si vede la bandiera inglese, e viceversa -->
+    <a class="lang" href={alt} hreflang={other} lang={other} aria-label={t.switchLabel} title={t.switchLabel}>
+      {other === 'en' ? (
+        <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>
+          <path d="M0 0v30h60V0z" fill="#012169"/>
+          <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/>
+          <path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/>
+          <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+          <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>
+        </svg>
+      ) : (
+        <svg viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0h1v3H0z" fill="#009246"/>
+          <path d="M1 0h1v3H1z" fill="#fff"/>
+          <path d="M2 0h1v3H2z" fill="#CE2B37"/>
+        </svg>
+      )}
+    </a>
+    <button class="glass glass--round burger" type="button" aria-label={t.menu} aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<script src="../scripts/menu.js"></script>

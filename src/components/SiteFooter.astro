@@ -1,0 +1,23 @@
+---
+/* Piè di pagina delle pagine del blog.
+   (Quello della home, con i recapiti su fondo scuro, è nella sezione Contatti di Home.astro.) */
+import Todo from './Todo.astro';
+import { contatti, mailHref } from '../data/contatti';
+import { ui, getLang, localize } from '../i18n/ui';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const home = localize(lang, '/');
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <a href={home}><img src="/img/logo.png" width="177" height="115" alt={t.logoHome}></a>
+  <nav aria-label={t.footerLabel}>
+    <a href={`${home}#lezioni`}>{t.nav.lezioni}</a>
+    <a href={`${home}#media`}>{t.nav.media}</a>
+    <a href={localize(lang, '/blog/')}>{t.nav.blog}</a>
+    <a href={`${home}#contatti`}>{t.nav.contatti}</a>
+    {contatti.email ? <a href={mailHref}>{contatti.email}</a> : <Todo label="email" />}
+  </nav>
+  <p>© {year} Nina Yoga · {t.place}</p>
+</footer>

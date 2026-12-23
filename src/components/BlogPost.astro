@@ -1,0 +1,50 @@
+---
+/* Pagina di un articolo, in italiano o in inglese */
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import SiteFooter from './SiteFooter.astro';
+import { ui, localize, type Lang } from '../i18n/ui';
+import { postsFor, slugOf, readingMinutes } from '../i18n/blog';
+
+interface Props { post: CollectionEntry<'blog'>; lang: Lang }
+const { post, lang } = Astro.props;
+const t = ui[lang].blog;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat(ui[lang].locale, { day: 'numeric', month: 'long', year: 'numeric' });
+
+// la bandiera porta alla traduzione, se c'e'; altrimenti all'elenco del blog nell'altra lingua
+const other: Lang = lang === 'it' ? 'en' : 'it';
+const slug = slugOf(post);
+const translated = (await postsFor(other)).some(p => slugOf(p) === slug);
+const alt = localize(other, translated ? `/blog/${slug}/` : '/blog/');
+---
+<Base title={`${post.data.title} | Nina Yoga`} description={post.data.description} type="article" image={post.data.cover} alt={alt}>
+  <Header variant="light" alt={alt} />
+
+  <main class="article" id="contenuto">
+    <article>
+      <header class="article__head">
+        <a class="article__back" href={localize(lang, '/blog/')}>{t.back}</a>
+        <p class="article__meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt.format(post.data.date)}</time> · {readingMinutes(post.body)} {t.readTime}</p>
+        <h1 class="title">{post.data.title}</h1>
+        <p class="lead">{post.data.description}</p>
+      </header>
+
+      <figure class="article__cover">
+        <img src={post.data.cover} alt={post.data.coverAlt} style={`object-position:${post.data.coverPosition}`}>
+      </figure>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="article__end">
+        <p>{t.endQuestion}</p>
+        <a class="pill pill--small" href={localize(lang, '/#contatti')}>{t.book}</a>
+      </footer>
+    </article>
+  </main>
+
+  <SiteFooter />
+</Base>
