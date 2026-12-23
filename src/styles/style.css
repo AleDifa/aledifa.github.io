@@ -128,6 +128,18 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
 }
 .pill:active, .glass:active, .arrows button:active { scale: .97; }
 
+/* ---------- Puntini sotto i caroselli (recensioni e Conosci Nina) ----------
+   --dot = colore dei puntini, --dot-on = colore di quello attivo (li sceglie ogni sezione).
+   Ogni puntino e' un pulsante piu' grande del pallino, cosi' si tocca bene col dito. */
+.dots { display: flex; justify-content: center; }
+.dots[hidden] { display: none; }
+.dots button { display: grid; place-items: center; width: 1.375rem; height: 1.5rem; background: none; }
+.dots button::before {
+  content: ''; width: .5rem; height: .5rem; border-radius: 50%;
+  background: var(--dot); transition: background .3s;
+}
+.dots button.is-active::before { background: var(--dot-on); }
+
 /* ---------- Parole giganti ---------- */
 .words {
   display: flex; align-items: baseline; justify-content: space-between;
@@ -243,6 +255,8 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
 }
 @keyframes drop { from { transform: translateY(-6rem); } }
 @keyframes rise { from { transform: translateY(24rem); } }
+/* su telefono: parte da un'altezza intera della hero, cosi' all'apertura non spunta mezza parola in fondo */
+@keyframes rise-far { from { transform: translateY(max(100svh, 36rem)); } }
 
 /* ==================== 2. LEZIONI (layout "holistic") ==================== */
 .holistic { padding: var(--section) var(--pad); }
@@ -309,6 +323,9 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
   color: var(--white); filter: drop-shadow(0 1px 3px rgb(0 0 0 / .45)); pointer-events: none;
 }
 @media (hover: hover) { .coaches__track li:hover img { scale: 1.035; } }
+/* puntini sotto le foto: solo su telefono (vedi MOBILE); colore crema, quello attivo pieno */
+.coaches__dots { --dot: rgb(244 237 225 / .45); --dot-on: #f4ede1; }
+.dots.coaches__dots { display: none; }
 
 .coaches__info h3 {
   font-family: var(--serif); font-style: italic; font-weight: 400;
@@ -342,26 +359,17 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
 .stories { padding: var(--section) 0 0; }
 .stories__head { margin: 0 var(--pad); }
 
+/* riquadro bianco: recensioni, sotto i puntini e il link a tutte le recensioni */
 .reviews {
-  --navy: #1f2a44;
-  display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); align-items: center; gap: 2.75rem;
   margin: var(--head-gap) var(--pad) 0; padding: 1.5rem 2.5rem 0 2.5rem;
   border-radius: 1rem; background: var(--white);
 }
-.reviews__summary { display: grid; justify-items: center; text-align: center; color: var(--navy); }
-.reviews__score { font-size: 1.5rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .stars { display: flex; gap: .2rem; color: #fbbc04; }
 .stars svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
-.stars--big { gap: .35rem; margin: .9rem 0 1rem; }
-.stars--big svg { width: 2.1rem; height: 2.1rem; }
-.reviews__count { font-size: .875rem; letter-spacing: -.01em; color: #3b4246; }
-.reviews__count strong { font-weight: 650; color: var(--navy); }
-.google-word { margin: .5rem 0 1rem; font-family: Arial, Helvetica, sans-serif; font-size: 2.6rem; line-height: 1.15; letter-spacing: -.03em; }
-.google-word span:nth-child(1), .google-word span:nth-child(4) { color: #4285f4; }
-.google-word span:nth-child(2), .google-word span:nth-child(6) { color: #ea4335; }
-.google-word span:nth-child(3) { color: #fbbc05; }
-.google-word span:nth-child(5) { color: #34a853; }
+/* puntini delle recensioni (li crea main.js): grigi, quello blu e' la recensione che si sta guardando */
+.reviews__dots { --dot: #d3d7da; --dot-on: #1a73e8; }
 .reviews__all {
+  display: block; width: fit-content; margin: .75rem auto 1.75rem;
   font-size: .875rem; font-weight: 500; color: #1d3f91;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
 }
@@ -567,7 +575,6 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
 /* ==================== TABLET ==================== */
 @media (max-width: 1259px) and (min-width: 901px) {
   .review { flex-basis: calc((100% - 1.5rem) / 2); }
-  .reviews { grid-template-columns: 13rem minmax(0, 1fr); gap: 2.25rem; }
   .styles { gap: 1rem; }
   .style-card h3 { font-size: 1.5rem; }
   .words b, .words em { font-size: 6.9vw; }
@@ -601,6 +608,12 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
   .hero__row { margin-top: 1.5rem; }
   .hero__title { font-size: 1.625rem; }
   .hero__facts { font-size: .75rem; }
+  /* ingresso: qui le parole stanno piu' in alto rispetto al fondo, quindi partono
+     da piu' in basso (vedi rise-far), altrimenti mentre aspettano se ne vede un pezzo */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero .words > span > *,
+    .js .hero__intro { animation-name: rise-far; }
+  }
 
   .header { grid-template-columns: 1fr auto; padding: 1rem var(--pad) 0; }
   .logo { position: relative; z-index: 2; }
@@ -644,6 +657,9 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
 
   .coaches__body { display: block; }
   .coaches__window { margin-right: calc(var(--pad) * -1); }
+  /* puntini sotto le foto: solo con JavaScript attivo, perche' e' lui a farli funzionare */
+  .js .dots.coaches__dots { display: flex; margin-top: .75rem; }
+  .js .coaches__dots + .coaches__info { margin-top: 1rem; }
   .coaches__track { gap: .75rem; --w: 78%; touch-action: pan-y; }
   /* su telefono le colonne sono una sotto l'altra: il crema sta dietro la bio, da bordo a bordo */
   .coaches::before { display: none; }
@@ -656,9 +672,7 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
   .pose__video { margin-top: var(--head-gap); }
   .pose__head .pill { margin-top: 1.75rem; }
 
-  .reviews { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0 0; }
-  .reviews__summary { padding: 0 1.25rem; }
-  .stars--big svg { width: 1.9rem; height: 1.9rem; }
+  .reviews { padding: .5rem 0 0; }
   .stories__scroller { scroll-padding-left: 1.25rem; }
   .stories__track { gap: 1rem; padding: 2.75rem 1.25rem 1.75rem; }
   .review { flex-basis: min(82vw, 21rem); }

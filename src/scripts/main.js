@@ -161,9 +161,23 @@
   /* ----------------------- 5. Carosello Media ----------------------- */
   let busy = false;
 
+  // puntini sotto le foto (solo su telefono): uno per foto, quello chiaro e' la foto in primo piano
+  const photoDots = [...$$('.coaches__dots button')];
+  const PHOTOS = photoDots.length;   // nella pagina le foto sono ripetute due volte, i puntini no
+  let photoAt = 0;
+  function markPhotoDot() {
+    photoDots.forEach((d, i) => {
+      d.classList.toggle('is-active', i === photoAt);
+      if (i === photoAt) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+  }
+
   async function move(dir) {
     if (busy) return;
     busy = true;
+    photoAt = (photoAt + dir + PHOTOS) % PHOTOS;
+    markPhotoDot();
     const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
     const opts = { duration: calm.matches ? 0 : 800, easing: EASE };
     if (dir > 0) {
@@ -178,6 +192,15 @@
   }
   $('.js-coach-next').addEventListener('click', () => move(1));
   $('.js-coach-prev').addEventListener('click', () => move(-1));
+
+  // toccando un puntino si va a quella foto, dal lato piu' corto
+  photoDots.forEach((dot, i) => dot.addEventListener('click', async () => {
+    if (busy) return;
+    let steps = (i - photoAt + PHOTOS) % PHOTOS;
+    const dir = steps <= PHOTOS / 2 ? 1 : -1;
+    if (dir < 0) steps = PHOTOS - steps;
+    while (steps-- > 0) await move(dir);
+  }));
 
   let touchX = null;
   track.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
@@ -198,6 +221,47 @@
   }
   $('.js-story-next').addEventListener('click', () => slide(1));
   $('.js-story-prev').addEventListener('click', () => slide(-1));
+
+  // Puntini sotto le recensioni: uno per ogni posizione in cui si puo' fermare lo scorrimento
+  // (su telefono una per recensione, sul computer meno perche' se ne vedono tre insieme).
+  // Il puntino blu e' la posizione attuale; toccandone uno si va li'.
+  const dotsBox = $('.js-story-dots');
+  const storyStep = () => {
+    const [a, b] = scroller.querySelectorAll('li');
+    return b.offsetLeft - a.offsetLeft;
+  };
+  function markDot() {
+    const dots = [...dotsBox.children];
+    if (!dots.length) return;
+    const end = scroller.scrollWidth - scroller.clientWidth;
+    const at = scroller.scrollLeft >= end - 4
+      ? dots.length - 1
+      : Math.min(dots.length - 1, Math.round(scroller.scrollLeft / storyStep()));
+    dots.forEach((d, i) => {
+      d.classList.toggle('is-active', i === at);
+      if (i === at) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+  }
+  function buildDots() {
+    const end = scroller.scrollWidth - scroller.clientWidth;
+    const n = end > 4 ? Math.round(end / storyStep()) + 1 : 1;
+    if (dotsBox.children.length !== n) {
+      dotsBox.replaceChildren(...Array.from({ length: n }, (_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `${dotsBox.dataset.label} ${i + 1}`);
+        dot.addEventListener('click', () => scroller.scrollTo({ left: i * storyStep(), behavior: calm.matches ? 'auto' : 'smooth' }));
+        return dot;
+      }));
+    }
+    dotsBox.hidden = n < 2;
+    markDot();
+  }
+  scroller.addEventListener('scroll', markDot, { passive: true });
+  addEventListener('resize', buildDots);
+  document.fonts.ready.then(buildDots);
+  buildDots();
 
   // "Leggi di più": compare solo se il testo e' davvero tagliato
   const reviews = $$('.review');

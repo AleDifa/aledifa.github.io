@@ -107,6 +107,7 @@ export const home = {
       instagram: 'Seguimi su Instagram',
       prev: 'Foto precedente',
       next: 'Foto successiva',
+      dot: 'Vai alla foto',   /* puntini sotto le foto, per lo screen reader: "Vai alla foto 2" */
       photos: zip(photos, [
         { alt: 'Nina sorridente con una ghirlanda di fiori, mostra il certificato di Rishikesh Yogkulam' },
         { alt: "Nina nella posizione dell'albero, in una sala di un antico palazzo indiano" },
@@ -122,10 +123,8 @@ export const home = {
 
     reviews: {
       title: 'Testimonianze e Certificazioni',
-      score: 'Eccellente',
-      rating: 'Valutazione 5 su 5',
-      basedOn: (n: number) => `Basato su <strong>${n} recensioni</strong>`,
       all: 'Leggi tutte le recensioni →',
+      dot: 'Vai alla recensione',   /* per chi usa lo screen reader: "Vai alla recensione 2" */
       listLabel: 'Elenco scorrevole delle recensioni',
       googleLabel: 'Recensione Google',
       stars: '5 stelle su 5',
@@ -226,6 +225,7 @@ export const home = {
       instagram: 'Follow me on Instagram',
       prev: 'Previous photo',
       next: 'Next photo',
+      dot: 'Go to photo',
       photos: zip(photos, [
         { alt: 'Nina smiling with a flower garland, holding her Rishikesh Yogkulam certificate' },
         { alt: 'Nina in tree pose, in a hall of an ancient Indian palace' },
@@ -241,10 +241,8 @@ export const home = {
 
     reviews: {
       title: 'Testimonials and Certifications',
-      score: 'Excellent',
-      rating: 'Rating: 5 out of 5',
-      basedOn: (n: number) => `Based on <strong>${n} reviews</strong>`,
       all: 'Read all reviews →',
+      dot: 'Go to review',
       listLabel: 'Scrollable list of reviews',
       googleLabel: 'Google review',
       stars: '5 out of 5 stars',

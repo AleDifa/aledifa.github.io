@@ -132,6 +132,13 @@ const schema = {
             ))}
           </ul>
         </div>
+        <!-- Su telefono: puntini sotto le foto, uno per foto (come nelle recensioni), per far capire che scorrono.
+             Quello chiaro e' la foto in primo piano; li aggiorna main.js. -->
+        <div class="dots coaches__dots">
+          {t.media.photos.map((_, i) => (
+            <button type="button" class={i === 0 ? 'is-active' : undefined} aria-current={i === 0 ? 'true' : undefined} aria-label={`${t.media.dot} ${i + 1}`}></button>
+          ))}
+        </div>
 
         <div class="coaches__info" data-y="0.6">
           <div class="coaches__text">
@@ -173,16 +180,6 @@ const schema = {
       </div>
 
       <div class="reviews" data-y="0.3" data-fade="0.5">
-        <div class="reviews__summary">
-          <p class="reviews__score">{t.reviews.score}</p>
-          <p class="stars stars--big" role="img" aria-label={t.reviews.rating}>
-            {[1, 2, 3, 4, 5].map(() => <svg aria-hidden="true"><use href="#i-star"/></svg>)}
-          </p>
-          <p class="reviews__count" set:html={t.reviews.basedOn(t.reviews.items.length)}></p>
-          <p class="google-word" role="img" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></p>
-          <a class="reviews__all" href={reviewsUrl} target="_blank" rel="noopener">{t.reviews.all}</a>
-        </div>
-
         <div class="reviews__carousel">
           <div class="stories__scroller" tabindex="0" role="group" aria-label={t.reviews.listLabel}>
             <ul class="stories__track">
@@ -206,6 +203,10 @@ const schema = {
           <button type="button" class="reviews__nav reviews__nav--prev js-story-prev" aria-label={t.reviews.prev}><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
           <button type="button" class="reviews__nav reviews__nav--next js-story-next" aria-label={t.reviews.next}><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
         </div>
+        <!-- Puntini: dicono quale recensione si sta guardando e che ce ne sono altre a destra.
+             Li crea main.js, uno per ogni posizione (quanti dipende dalla larghezza dello schermo). -->
+        <div class="dots reviews__dots js-story-dots" data-label={t.reviews.dot} hidden></div>
+        <a class="reviews__all" href={reviewsUrl} target="_blank" rel="noopener">{t.reviews.all}</a>
       </div>
     </section>
 
