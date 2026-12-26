@@ -1,20 +1,17 @@
 ---
-/* variant "hero": sopra il video della home, testi e logo bianchi.
-   variant "light": pagine su fondo chiaro (blog), testi scuri e logo a colori.
+/* Uguale in tutte le pagine: logo, voci di menu in colonne e cambio lingua.
    alt: indirizzo della stessa pagina nell'altra lingua (di solito si ricava da solo). */
 import { ui, getLang, localize, switchPath } from '../i18n/ui';
 
-interface Props {
-  variant?: 'hero' | 'light';
-  alt?: string;
-}
-const { variant = 'hero', alt = switchPath(Astro.url) } = Astro.props;
+interface Props { alt?: string }
+const { alt = switchPath(Astro.url) } = Astro.props;
 const lang = getLang(Astro.url);
 const t = ui[lang];
 const other = lang === 'it' ? 'en' : 'it';
-const onHome = variant === 'hero';
-const home = onHome ? '' : localize(lang, '/');
 const path = Astro.url.pathname;
+// sulla home i link restano nella pagina (#lezioni), dal blog tornano alla home (/#lezioni)
+const onHome = /^\/(en\/?)?$/.test(path);
+const home = onHome ? '' : localize(lang, '/');
 
 const links = [
   { href: onHome ? '#home' : home, label: t.nav.home },
@@ -25,9 +22,9 @@ const links = [
   { href: `${home}#contatti`, label: t.nav.contatti },
 ];
 ---
-<header class:list={['header', !onHome && 'header--light']}>
+<header class="header">
   <a class="logo" href={onHome ? '#home' : home}>
-    <img src={onHome ? '/img/logo-white.png' : '/img/logo.png'} width="177" height="115" alt="Nina Yoga">
+    <img src="/img/logo-ink.png" width="177" height="115" alt="Nina Yoga">
   </a>
 
   <nav class="nav" id="nav" aria-label={t.navLabel}>
@@ -54,7 +51,7 @@ const links = [
         </svg>
       )}
     </a>
-    <button class="glass glass--round burger" type="button" aria-label={t.menu} aria-expanded="false" aria-controls="nav">
+    <button class="burger" type="button" aria-label={t.menu} aria-expanded="false" aria-controls="nav">
       <span></span><span></span>
     </button>
   </div>

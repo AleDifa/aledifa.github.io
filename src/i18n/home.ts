@@ -5,33 +5,41 @@
    Foto, date e nomi comuni alle due lingue sono in cima al file.
 ------------------------------------------------------------------- */
 
-/* Foto della sezione Conosci Nina (i testi alternativi sono più sotto, per lingua).
-   In futuro arriveranno da Instagram (tramite feedframer.com): per ora sono foto fisse.
-   type = tipo di post, come su Instagram, e decide il simbolino in alto a destra:
-     'carousel' = più foto (CAROUSEL_ALBUM), 'video' = reel/video (VIDEO), 'image' = foto singola (nessun simbolo) */
-const photos: { src: string; w: number; h: number; pos: string; type: 'carousel' | 'video' | 'image' }[] = [
-  { src: '/img/1.webp', w: 800, h: 860, pos: '50% 30%', type: 'carousel' },
-  { src: '/img/2.webp', w: 750, h: 804, pos: '50% 50%', type: 'carousel' },
-  { src: '/img/3.JPG', w: 660, h: 823, pos: '50% 50%', type: 'carousel' },
+/* Le tre immagini di Nina sotto "Conosci Nina": cambiano da sole ogni 3 secondi.
+   La terza e' un breve video muto (video), src e' il suo primo fotogramma. */
+const portraits: { src: string; w: number; h: number; pos: string; video?: string }[] = [
+  { src: '/img/1.webp', w: 800, h: 860, pos: '50% 40%' },
+  { src: '/img/3.JPG', w: 660, h: 823, pos: '50% 60%' },
+  { src: '/img/nina-in-movimento.webp', w: 720, h: 800, pos: '50% 50%', video: '/video/nina-in-movimento.mp4' },
 ];
 
-/* Le card degli stili di yoga, sotto i livelli. Foto di Nina; la prima e' un
-   fotogramma del suo video public/video/pose.mp4. pos = parte della foto da tenere. */
+/* Le cinque foto quadrate sopra "Seguimi su Instagram" (i testi alternativi sono più sotto, per lingua).
+   In futuro arriveranno da Instagram (tramite feedframer.com): per ora sono foto fisse.
+   pos = parte della foto da tenere nel quadrato; toccandola si apre intera. */
+const photos = [
+  { src: '/img/2.webp', w: 750, h: 804, pos: '50% 100%' },
+  { src: '/img/lezioni-1.webp', w: 549, h: 800, pos: '50% 72%' },
+  { src: '/img/nina-specchio.webp', w: 524, h: 524, pos: '50% 50%' },
+  { src: '/img/holistic.webp', w: 600, h: 763, pos: '50% 35%' },
+  { src: '/img/tappetini.webp', w: 352, h: 624, pos: '50% 78%' },
+];
+
+/* Le card degli stili di yoga. pos = parte della foto da tenere. */
 const styleImgs = [
-  { id: 'power-flow', src: '/img/lezioni.webp', w: 480, h: 720, pos: '50% 50%' },
-  { id: 'basic-flow', src: '/img/vinyasa-flow.webp', w: 800, h: 860, pos: '42% 50%' },
+  { id: 'power-flow', src: '/img/lezioni.webp', w: 601, h: 822, pos: '50% 30%' },
+  { id: 'basic-flow', src: '/img/vinyasa-flow.webp', w: 480, h: 720, pos: '50% 40%' },
   { id: 'hatha', src: '/img/2.webp', w: 750, h: 804, pos: '50% 50%' },
   { id: 'yin', src: '/img/3.JPG', w: 660, h: 823, pos: '68% 50%' },
-  { id: 'restore', src: '/img/holistic.webp', w: 831, h: 524, pos: '25% 50%' },
+  { id: 'restore', src: '/img/holistic.webp', w: 600, h: 763, pos: '25% 50%' },
 ];
 
 /* RECENSIONI DI PROVA: testi inventati per il test del sito.
    Sostituirle con quelle vere da Google Maps prima della pubblicazione. */
 const people = [
-  { name: 'Giulia Marchetti', color: '#8e7cc3', date: '2026-12-14' },
-  { name: 'Luca Bernardi', color: '#5b8a72', date: '2026-12-03' },
-  { name: 'Sara Pieroni', color: '#c0846a', date: '2026-11-21' },
-  { name: 'Francesca Coppari', color: '#5a7fa8', date: '2026-11-06' },
+  { name: 'Giulia Marchetti', date: '2026-12-14' },
+  { name: 'Luca Bernardi', date: '2026-12-03' },
+  { name: 'Sara Pieroni', date: '2026-11-21' },
+  { name: 'Francesca Coppari', date: '2026-11-06' },
 ];
 
 const certs = [
@@ -48,18 +56,20 @@ export const home = {
     title: 'Lezioni di yoga ad Ancona e nel Parco del Conero | Nina Yoga',
     description: "Lezioni di yoga private e di gruppo ad Ancona e nel Parco del Conero: Vinyasa, Hatha, Yin e Restore per tutti i livelli, all'aperto tra mare e colline.",
 
-    /* Hero: le parole giganti, fisse */
+    /* Hero: le parole grandi nel cielo dell'illustrazione */
     words: ['NINA', 'Yoga', 'ANCONA'],
+    heroAlt: 'Illustrazione della baia di Portonovo: il mare turchese, la spiaggia con le case bianche e i boschi del Conero',
     /* Titolo principale della pagina (h1): cosa e dove */
     heroTitle: 'Lezioni di yoga ad Ancona e nel Parco del Conero',
-    /* come: tre informazioni brevi sotto il testo */
+    /* come: tre informazioni brevi sotto l'illustrazione */
     heroFacts: ['Private e di gruppo', 'Tutti i livelli', "All'aperto, tra mare e colline"],
     heroText: "Lezioni di yoga tra il mare e la collina del Parco del Conero, una pratica che ti aiuta a trovare stabilità e calma, radicando corpo e mente nell'abbraccio della natura.",
 
     lessons: {
       title: 'Lezioni di yoga private e di gruppo',
-      lead: 'Che tu sia alle prime armi o che tu stia spiccando il volo, qui trovi il percorso che più ti assomiglia.',
       book: 'Prenota una lezione',
+      /* il pulsante nelle card */
+      bookShort: 'Prenota',
       stylesLabel: 'Stili di yoga',
       prev: 'Stile precedente',
       next: 'Stile successivo',
@@ -69,12 +79,12 @@ export const home = {
         {
           name: 'Power Flow Vinyasa', tagline: 'Forza e fluidità, a ritmo di respiro.',
           more: 'Una pratica dinamica e intensa: le posizioni si legano una all\'altra seguendo il respiro, in un flusso continuo che scalda il corpo e costruisce forza e resistenza. Per chi ama muoversi e mettersi alla prova.',
-          alt: "Nina in una posizione dinamica di vinyasa su un tappetino all'aperto, sotto gli alberi",
+          alt: "Locandina di una pratica di vinyasa con Nina: una lezione di gruppo sul prato, all'aperto",
         },
         {
           name: 'Basic Flow', tagline: 'I primi passi nel flusso.',
           more: 'Sequenze semplici e lente per imparare a collegare movimento e respiro, con tutto il tempo per capire ogni passaggio. Ideale per chi inizia o riprende dopo una pausa.',
-          alt: 'Nina sorridente con una ghirlanda di fiori al collo',
+          alt: "Nina in una posizione dinamica di vinyasa su un tappetino all'aperto, sotto gli alberi",
         },
         {
           name: 'Hatha Yoga', tagline: 'Radici, allineamento ed equilibrio.',
@@ -89,14 +99,19 @@ export const home = {
         {
           name: 'Restore', tagline: 'Riposo profondo per corpo e mente.',
           more: 'Una pratica dolce e rigenerante, con cuscini, coperte e altri supporti: posizioni comode, respiro lento e rilassamento guidato. Perfetta per recuperare energie dopo giornate intense.',
-          alt: 'Nina si scatta una foto allo specchio',
+          alt: 'Lezione di yoga di gruppo in un parco, con le braccia tese verso il cielo',
         },
       ]),
     },
 
     media: {
       label: 'Foto di Nina',
-      roledescription: 'carosello',
+      dot: "Vai all'immagine",   /* i tre puntini, per lo screen reader: "Vai all'immagine 2" */
+      portraits: zip(portraits, [
+        { alt: 'Nina sorridente con una ghirlanda di fiori, mostra il diploma di Rishikesh Yogkulam' },
+        { alt: 'Nina in meditazione davanti al mare di Portonovo, con la torre sullo sfondo' },
+        { alt: 'Nina in movimento durante una sequenza di vinyasa, sotto un albero' },
+      ]),
       title: 'Conosci Nina',
       lead: "Dalla ginnastica agonistica all'India, passando per Bali e Copenaghen: un viaggio che oggi continua nel Parco del Conero.",
       role: 'Insegnante di Hatha, Vinyasa e Yin',
@@ -105,26 +120,20 @@ export const home = {
         'Oggi sono tornata in Italia, in un piccolo borgo nel Parco del Conero a due passi dal mare, per far nascere una piccola comunità di yoga. Se ti va, unisciti a me!',
       ],
       instagram: 'Seguimi su Instagram',
-      prev: 'Foto precedente',
-      next: 'Foto successiva',
-      dot: 'Vai alla foto',   /* puntini sotto le foto, per lo screen reader: "Vai alla foto 2" */
+      zoom: 'Ingrandisci la foto',   /* per lo screen reader */
+      close: 'Chiudi',
       photos: zip(photos, [
-        { alt: 'Nina sorridente con una ghirlanda di fiori, mostra il certificato di Rishikesh Yogkulam' },
         { alt: "Nina nella posizione dell'albero, in una sala di un antico palazzo indiano" },
-        { alt: 'Nina seduta in meditazione su un tappetino, affacciata sul mare al tramonto' },
+        { alt: 'Lezione di yoga di gruppo su un prato, sotto un grande cielo azzurro' },
+        { alt: 'Nina si scatta una foto allo specchio' },
+        { alt: 'Lezione di yoga di gruppo in un parco, con le braccia tese verso il cielo' },
+        { alt: 'Tappetini stesi sul prato, sotto un albero' },
       ]),
-    },
-
-    styles: {
-      title: ['Ritrovati in', 'ogni posizione'],
-      lead: "Ogni posizione è un'occasione per ascoltarti. Lezioni all'aperto, tra rocce e mare, e in studio, per portare equilibrio e calma nel corpo e nella mente.",
-      cta: 'Inizia il tuo percorso',
     },
 
     reviews: {
       title: 'Testimonianze e Certificazioni',
-      all: 'Leggi tutte le recensioni →',
-      dot: 'Vai alla recensione',   /* per chi usa lo screen reader: "Vai alla recensione 2" */
+      all: 'Leggi tutte le recensioni',
       listLabel: 'Elenco scorrevole delle recensioni',
       googleLabel: 'Recensione Google',
       stars: '5 stelle su 5',
@@ -158,14 +167,15 @@ export const home = {
     description: 'Private and group yoga classes in Ancona and the Conero Park, Italy: Vinyasa, Hatha, Yin and Restore for all levels, outdoors between sea and hills.',
 
     words: ['NINA', 'Yoga', 'ANCONA'],
+    heroAlt: 'Illustration of Portonovo bay: turquoise sea, the beach with its white houses and the woods of Mount Conero',
     heroTitle: 'Yoga classes in Ancona and the Conero Park',
     heroFacts: ['Private & group', 'All levels', 'Outdoors, between sea and hills'],
     heroText: 'Yoga classes between the sea and the hills of the Conero Park: a practice that helps you find stability and calm, grounding body and mind in the embrace of nature.',
 
     lessons: {
       title: 'Private and group yoga classes',
-      lead: 'Whether you are just starting out or already taking flight, here you will find the path that suits you best.',
       book: 'Book a class',
+      bookShort: 'Book now',
       stylesLabel: 'Yoga styles',
       prev: 'Previous style',
       next: 'Next style',
@@ -175,12 +185,12 @@ export const home = {
         {
           name: 'Power Flow Vinyasa', tagline: 'Strength and fluidity, to the rhythm of the breath.',
           more: 'A dynamic, intense practice: poses link one to the next following the breath, in a continuous flow that warms the body and builds strength and endurance. For those who love to move and challenge themselves.',
-          alt: 'Nina in a dynamic vinyasa pose on a mat outdoors, under the trees',
+          alt: 'Poster for a vinyasa practice with Nina: a group class on the grass, outdoors',
         },
         {
           name: 'Basic Flow', tagline: 'First steps into the flow.',
           more: 'Simple, slow sequences to learn how to link movement and breath, with plenty of time to understand each step. Ideal if you are starting out or coming back after a break.',
-          alt: 'Nina smiling with a flower garland around her neck',
+          alt: 'Nina in a dynamic vinyasa pose on a mat outdoors, under the trees',
         },
         {
           name: 'Hatha Yoga', tagline: 'Roots, alignment and balance.',
@@ -195,14 +205,19 @@ export const home = {
         {
           name: 'Restore', tagline: 'Deep rest for body and mind.',
           more: 'A gentle, regenerating practice with cushions, blankets and other props: comfortable poses, slow breathing and guided relaxation. Perfect for recharging after intense days.',
-          alt: 'Nina taking a photo of herself in a mirror',
+          alt: 'Group yoga class in a park, arms stretching up to the sky',
         },
       ]),
     },
 
     media: {
       label: 'Photos of Nina',
-      roledescription: 'carousel',
+      dot: 'Go to image',
+      portraits: zip(portraits, [
+        { alt: 'Nina smiling with a flower garland, holding her Rishikesh Yogkulam diploma' },
+        { alt: 'Nina meditating by the sea in Portonovo, with the tower in the background' },
+        { alt: 'Nina moving through a vinyasa sequence, under a tree' },
+      ]),
       title: 'Meet Nina',
       lead: 'From competitive gymnastics to India, by way of Bali and Copenhagen: a journey that continues today in the Conero Park.',
       role: 'Hatha, Vinyasa and Yin teacher',
@@ -211,26 +226,20 @@ export const home = {
         "Today I am back in Italy, in a small village in the Conero Park a stone's throw from the sea, to grow a small yoga community. If you feel like it, join me!",
       ],
       instagram: 'Follow me on Instagram',
-      prev: 'Previous photo',
-      next: 'Next photo',
-      dot: 'Go to photo',
+      zoom: 'Enlarge photo',
+      close: 'Close',
       photos: zip(photos, [
-        { alt: 'Nina smiling with a flower garland, holding her Rishikesh Yogkulam certificate' },
         { alt: 'Nina in tree pose, in a hall of an ancient Indian palace' },
-        { alt: 'Nina meditating on a mat, overlooking the sea at sunset' },
+        { alt: 'Group yoga class on a lawn, under a big blue sky' },
+        { alt: 'Nina taking a photo of herself in a mirror' },
+        { alt: 'Group yoga class in a park, arms stretching up to the sky' },
+        { alt: 'Yoga mats laid out on the grass, under a tree' },
       ]),
-    },
-
-    styles: {
-      title: ['Find yourself', 'in every pose'],
-      lead: 'Every pose is a chance to listen to yourself. Classes outdoors, among rocks and sea, and in the studio, to bring balance and calm to body and mind.',
-      cta: 'Start your journey',
     },
 
     reviews: {
       title: 'Testimonials and Certifications',
-      all: 'Read all reviews →',
-      dot: 'Go to review',
+      all: 'Read all reviews',
       listLabel: 'Scrollable list of reviews',
       googleLabel: 'Google review',
       stars: '5 out of 5 stars',

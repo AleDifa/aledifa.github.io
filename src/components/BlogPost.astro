@@ -2,6 +2,7 @@
 /* Pagina di un articolo, in italiano o in inglese */
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Burst from './Burst.astro';
 import Header from './Header.astro';
 import SiteFooter from './SiteFooter.astro';
 import { ui, localize, type Lang } from '../i18n/ui';
@@ -20,15 +21,15 @@ const translated = (await postsFor(other)).some(p => slugOf(p) === slug);
 const alt = localize(other, translated ? `/blog/${slug}/` : '/blog/');
 ---
 <Base title={`${post.data.title} | Nina Yoga`} description={post.data.description} type="article" image={post.data.cover} alt={alt}>
-  <Header variant="light" alt={alt} />
+  <Header alt={alt} />
 
   <main class="article" id="contenuto">
     <article>
-      <header class="article__head">
+      <header class="article__head rails">
         <a class="article__back" href={localize(lang, '/blog/')}>{t.back}</a>
         <p class="article__meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt.format(post.data.date)}</time> · {readingMinutes(post.body)} {t.readTime}</p>
-        <h1 class="title">{post.data.title}</h1>
-        <p class="lead">{post.data.description}</p>
+        <h1 class="article__title">{post.data.title}</h1>
+        <p class="article__lead">{post.data.description}</p>
       </header>
 
       <figure class="article__cover">
@@ -40,8 +41,8 @@ const alt = localize(other, translated ? `/blog/${slug}/` : '/blog/');
       </div>
 
       <footer class="article__end">
-        <p>{t.endQuestion}</p>
-        <a class="pill pill--small" href={localize(lang, '/#contatti')}>{t.book}</a>
+        <p class="statement">{t.endQuestion}</p>
+        <a class="pill" href={localize(lang, '/#contatti')}>{t.book}<Burst /></a>
       </footer>
     </article>
   </main>

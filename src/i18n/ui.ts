@@ -21,16 +21,14 @@ export const ui = {
     locale: 'it-IT',
     skip: 'Vai al contenuto',
     navLabel: 'Principale',
-    nav: { home: 'Home', lezioni: 'Lezioni', media: 'Media', recensioni: 'Testimonianze', blog: 'Blog', contatti: 'Contatti' },
+    nav: { home: 'Home', lezioni: 'Lezioni', media: 'Foto', recensioni: 'Recensioni', blog: 'Blog', contatti: 'Contatti' },
     menu: 'Menu',
     /* cerchio con la bandiera: porta alla versione inglese */
     switchLabel: 'Read this site in English',
     footerLabel: 'Piè di pagina',
-    logoHome: 'Nina Yoga, torna alla home',
     place: 'Parco del Conero, Ancona',
-    /* piè di pagina: frase sotto il logo, titoli delle colonne e riga in fondo */
+    /* piè di pagina: titoli delle colonne e riga in fondo */
     footer: {
-      about: "Lezioni di yoga private e di gruppo, all'aperto tra il mare e le colline del Parco del Conero.",
       quick: 'Link rapidi',
       classes: 'Lezioni',
       contact: 'Contatti',
@@ -51,15 +49,13 @@ export const ui = {
     locale: 'en-GB',
     skip: 'Skip to content',
     navLabel: 'Main',
-    nav: { home: 'Home', lezioni: 'Classes', media: 'Media', recensioni: 'Testimonials', blog: 'Blog', contatti: 'Contact' },
+    nav: { home: 'Home', lezioni: 'Classes', media: 'Photos', recensioni: 'Reviews', blog: 'Blog', contatti: 'Contact' },
     menu: 'Menu',
     /* cerchio con la bandiera: porta alla versione italiana */
     switchLabel: 'Leggi il sito in italiano',
     footerLabel: 'Footer',
-    logoHome: 'Nina Yoga, back to the home page',
     place: 'Conero Park, Ancona',
     footer: {
-      about: 'Private and group yoga classes, outdoors between the sea and the hills of the Conero Park.',
       quick: 'Quick links',
       classes: 'Classes',
       contact: 'Contact',

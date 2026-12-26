@@ -2,6 +2,7 @@
 /* La home, uguale in italiano (/) e in inglese (/en/): cambiano solo i testi,
    che sono in src/i18n/home.ts. I dati di contatto sono in src/data/contatti.ts. */
 import Base from '../layouts/Base.astro';
+import Burst from './Burst.astro';
 import Header from './Header.astro';
 import SiteFooter from './SiteFooter.astro';
 import { contatti, socials, telHref } from '../data/contatti';
@@ -43,191 +44,163 @@ const schema = {
   <Header />
 
   <main>
-    <!-- 1. HERO: cosa (lezioni di yoga), dove (Ancona, Parco del Conero) e come
-         (private e di gruppo, tutti i livelli, all'aperto) -->
+    <!-- 1. HERO: la baia di Portonovo (public/img/portonovo*.webp) con dentro, uno sotto l'altro,
+         le parole grandi, il titolo e la frase; sotto l'immagine le tre informazioni brevi.
+         Tutto sta in una schermata; le scritte compaiono un secondo dopo l'immagine. -->
     <section class="hero" id="home">
-      <!-- Per cambiare il video sostituisci public/video/hero.mp4 e public/img/hero-poster.webp.
-           Il video riempie tutto lo schermo (sui monitor larghi si ingrandisce e taglia sopra e sotto). -->
-      <video class="hero__video" autoplay muted loop playsinline poster="/img/hero-poster.webp" aria-hidden="true">
-        <source src="/video/hero.mp4" type="video/mp4">
-      </video>
+      <div class="hero__top rails" aria-hidden="true"></div>
 
-      <!-- Le parole giganti "Nina // Yoga // Ancona" sono decorative (il titolo vero e' l'h1 sotto).
-           data-out = quanto la parola si stacca verso l'alto mentre si scorre via. -->
-      <div class="hero__bottom">
-        <p class="words" aria-hidden="true">
-          <span data-out="-0.19"><b>{t.words[0]}</b></span>
-          <span data-out="-0.25"><i class="slash">//</i></span>
-          <span data-out="-0.31"><em>{t.words[1]}</em></span>
-          <span data-out="-0.37"><i class="slash">//</i></span>
-          <span data-out="-0.44"><b>{t.words[2]}</b></span>
-        </p>
-        <div class="hero__row">
-          <div data-out="-0.28">
-            <div class="hero__intro">
-              <h1 class="hero__title">{t.heroTitle}</h1>
-              <p class="hero__text">{t.heroText}</p>
-              <ul class="hero__facts">{t.heroFacts.map(f => <li>{f}</li>)}</ul>
-            </div>
-          </div>
+      <div class="hero__pic">
+        <img src="/img/portonovo.webp"
+          srcset="/img/portonovo-800.webp 800w, /img/portonovo-1200.webp 1200w, /img/portonovo.webp 1672w"
+          sizes="96vw" width="1672" height="1038" fetchpriority="high" alt={t.heroAlt}>
+        <!-- Decorative: il titolo vero della pagina e' l'h1 -->
+        <p class="words" aria-hidden="true"><span>{t.words[0]}</span><Burst /><em>{t.words[1]}</em><Burst /><span>{t.words[2]}</span></p>
+        <div class="hero__text">
+          <h1>{t.heroTitle}</h1>
+          <p>{t.heroText}</p>
         </div>
+      </div>
+
+      <div class="hero__foot rails">
+        <ul class="facts">{t.heroFacts.map((f, i) => <li>{i > 0 && <Burst />}{f}</li>)}</ul>
       </div>
     </section>
 
-    <!-- 2. LEZIONI: titolo e testo, sotto le card degli stili di yoga
-         e in fondo, al centro, "Prenota una lezione".
-         data-x / data-y = distanza da cui arriva l'elemento mentre la sezione sale -->
-    <section class="holistic" id="lezioni">
-      <h2 class="title" data-x="0.51">{t.lessons.title}</h2>
-
-      <p class="lead holistic__lead" data-x="0.31" data-fade="0.9">{t.lessons.lead}</p>
-
-      <!-- Stili di yoga: "Scopri di più" apre la descrizione dentro la card -->
-      <!-- Su telefono le card scorrono di lato: le frecce tonde (solo su schermi piccoli) lo fanno capire -->
-      <div class="styles-wrap">
-        <ul class="styles" aria-label={t.lessons.stylesLabel}>
-          {t.lessons.styles.map((s, i) => (
-            <li class="style-card" data-y={(0.2 + i * 0.06).toFixed(2)} data-fade="0.5">
-              <figure><img src={s.src} width={s.w} height={s.h} loading="lazy" alt={s.alt} style={`object-position:${s.pos}`}></figure>
-              <!-- testi sopra la foto, in basso: nome e frase breve (la descrizione lunga si apre con "Scopri di più") -->
-              <div class="style-card__body">
-                <h3>{s.name}</h3>
-                <p class="style-card__tag">{s.tagline}</p>
-                <div class="style-card__more" id={`stile-${s.id}`}>
-                  <div><p>{s.more}</p></div>
-                </div>
+    <!-- 2. LEZIONI: tre card in vista su cinque, le altre con le frecce tonde (o col dito).
+         Il titolo della sezione c'e' per i lettori di schermo e Google, ma non si vede. -->
+    <section class="lessons" id="lezioni" data-carousel>
+      <h2 class="visually-hidden">{t.lessons.title}</h2>
+      <ul class="row reveal" tabindex="0" aria-label={t.lessons.stylesLabel}>
+        {t.lessons.styles.map(s => (
+          <li class="card">
+            <div class="card__head">
+              <Burst />
+              <h3>{s.name}<span>{s.tagline}</span></h3>
+            </div>
+            <!-- la descrizione lunga sale sopra la foto, dal basso, con "Scopri di più" -->
+            <figure>
+              <img src={s.src} width={s.w} height={s.h} loading="lazy" alt={s.alt} style={`object-position:${s.pos}`}>
+              <div class="card__more" id={`stile-${s.id}`}>
+                <div><p>{s.more}</p></div>
               </div>
-              <!-- "Scopri di più" al centro della foto: compare passandoci sopra col mouse o al primo tocco col dito.
-                   Aperta la descrizione diventa "Chiudi" e sale in alto. -->
-              <button class="glass style-card__toggle" type="button" aria-expanded="false" aria-controls={`stile-${s.id}`} data-less={t.lessons.less}>{t.lessons.more}</button>
+            </figure>
+            <div class="card__meta">
+              <button class="card__toggle" type="button" aria-expanded="false" aria-controls={`stile-${s.id}`} data-less={t.lessons.less}>{t.lessons.more}</button>
+            </div>
+            <a class="pill pill--wide" href={telHref} aria-label={`${t.lessons.book}: ${s.name}`}>{t.lessons.bookShort}<Burst /></a>
+          </li>
+        ))}
+      </ul>
+      <div class="arrows">
+        <button type="button" data-prev aria-label={t.lessons.prev}><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+        <button type="button" data-next aria-label={t.lessons.next}><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 3. CONOSCI NINA (voce "Foto" del menu): a sinistra titolo e tre immagini che cambiano da sole
+         ogni 3 secondi (o con i puntini), a destra la biografia; poi, dopo la riga, la frase centrata
+         con cinque foto e il collegamento a Instagram. -->
+    <section class="nina" id="media">
+      <div class="split rails">
+        <div>
+          <h2 class="statement">{t.media.title}</h2>
+          <p class="nina__who">Nina Daniele<br>{t.media.role}</p>
+          <div class="portraits">
+            <div class="portraits__stage">
+              {t.media.portraits.map((p, i) => p.video
+                ? <video class:list={{ 'is-on': i === 0 }} src={p.video} poster={p.src} width={p.w} height={p.h} muted loop playsinline preload="none" aria-label={p.alt} style={`object-position:${p.pos}`}></video>
+                : <img class:list={{ 'is-on': i === 0 }} src={p.src} width={p.w} height={p.h} loading="lazy" alt={p.alt} style={`object-position:${p.pos}`}>)}
+            </div>
+            <div class="dots">
+              {t.media.portraits.map((_, i) => <button type="button" aria-label={`${t.media.dot} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+            </div>
+          </div>
+        </div>
+        <div class="split__text">
+          {t.media.bio.map(p => <p class="statement">{p}</p>)}
+          <a class="pill" href={telHref}>{t.lessons.book}<Burst /></a>
+        </div>
+      </div>
+
+      <div class="nina__photos rails">
+        <p class="statement statement--center">{t.media.lead}</p>
+        <ul class="photos reveal" aria-label={t.media.label}>
+          {t.media.photos.map(p => (
+            <li>
+              <button type="button" data-zoom aria-label={`${t.media.zoom}: ${p.alt}`}>
+                <img src={p.src} width={p.w} height={p.h} loading="lazy" alt="" style={`object-position:${p.pos}`}>
+              </button>
             </li>
           ))}
         </ul>
-        <button type="button" class="styles__nav styles__nav--prev js-style-prev" aria-label={t.lessons.prev} hidden><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
-        <button type="button" class="styles__nav styles__nav--next js-style-next" aria-label={t.lessons.next}><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
-      </div>
-
-      <div class="holistic__cta">
-        <a class="pill" href={telHref}>{t.lessons.book}</a>
+        <a class="pill pill--insta" href={contatti.instagram || undefined} target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram-color"/></svg>{t.media.instagram}</a>
       </div>
     </section>
 
-    <!-- 3. MEDIA: foto di Nina con descrizione fissa.
-         Sfondi: acquerello verde dietro titolo e foto (public/img/sfondo-conoscinina-verde.webp),
-         crema dietro la colonna con la bio (public/img/sfondoperconoscinina.webp).
-         Le foto si ripetono due volte per far girare il carosello senza vuoti. -->
-    <section class="coaches" id="media">
-      <h2 class="title" data-x="0.556">{t.media.title}</h2>
-      <p class="lead lead--short" data-x="0.45" data-fade="0.9">{t.media.lead}</p>
-
-      <div class="coaches__body">
-        <div class="coaches__window" role="region" aria-roledescription={t.media.roledescription} aria-label={t.media.label}>
-          <ul class="coaches__track">
-            {[...t.media.photos, ...t.media.photos].map((p, i) => (
-              <li>
-                <img src={p.src} width={p.w} height={p.h} loading="lazy" alt={i < t.media.photos.length ? p.alt : ''} style={`object-position:${p.pos}`}>
-                {p.type !== 'image' && <svg class="coaches__badge" aria-hidden="true"><use href={`#i-ig-${p.type}`}/></svg>}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <!-- Su telefono: puntini sotto le foto, uno per foto (come nelle recensioni), per far capire che scorrono.
-             Quello chiaro e' la foto in primo piano; li aggiorna main.js. -->
-        <div class="dots coaches__dots">
-          {t.media.photos.map((_, i) => (
-            <button type="button" class={i === 0 ? 'is-active' : undefined} aria-current={i === 0 ? 'true' : undefined} aria-label={`${t.media.dot} ${i + 1}`}></button>
-          ))}
-        </div>
-
-        <div class="coaches__info" data-y="0.6">
-          <div class="coaches__text">
-            <h3>Nina Daniele</h3>
-            <p class="role">{t.media.role}</p>
-            {t.media.bio.map(p => <p>{p}</p>)}
-            <p class="insta">
-              <a href={contatti.instagram || undefined} target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true"><use href="#i-instagram-color"/></svg>{t.media.instagram}
-              </a>
-            </p>
-          </div>
-          <div class="arrows">
-            <button type="button" class="js-coach-prev" aria-label={t.media.prev}><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-            <button type="button" class="js-coach-next" aria-label={t.media.next}><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. STILI: testo a sinistra, video a destra.
-         Il video e' verticale: il riquadro mostra la parte alta (Nina) e taglia il pavimento.
-         Per spostare l'inquadratura cambia object-position di .pose__video in style.css -->
-    <section class="pose" id="stili">
-      <div class="pose__head">
-        <h2 class="title" data-x="0.51">{t.styles.title[0]} <br>{t.styles.title[1]}</h2>
-        <p class="lead" data-x="0.39" data-fade="0.9">{t.styles.lead}</p>
-        <a class="pill pill--small" href="#contatti">{t.styles.cta}</a>
-      </div>
-      <video class="pose__video js-lazy-video" muted loop playsinline preload="none" poster="/img/pose-poster.webp" aria-hidden="true" data-y="0.35">
-        <source src="/video/pose.mp4" type="video/mp4">
-      </video>
-    </section>
-
-    <!-- 5. TESTIMONIANZE (recensioni Google) -->
+    <!-- 4. TESTIMONIANZE (recensioni Google): titolo centrato con la G di Google, poi tre colonne -->
     <section class="stories" id="recensioni" aria-labelledby="stories-title">
-      <div class="stories__head">
-        <h2 class="title" id="stories-title" data-x="0.45">{t.reviews.title}</h2>
+      <div class="stories__head rails">
+        <h2 class="statement statement--center" id="stories-title">{t.reviews.title}</h2>
+        <svg class="stories__g" aria-hidden="true"><use href="#i-google"/></svg>
       </div>
 
-      <div class="reviews" data-y="0.3" data-fade="0.5">
-        <div class="reviews__carousel">
-          <div class="stories__scroller" tabindex="0" role="group" aria-label={t.reviews.listLabel}>
-            <ul class="stories__track">
-              {t.reviews.items.map(r => (
-                <li class="review">
-                  <span class="review__avatar" style={`--c:${r.color}`} aria-hidden="true">{r.name[0]}</span>
-                  <p class="review__who">{r.name}</p>
-                  <p class="stars" role="img" aria-label={t.reviews.stars}>
-                    {[1, 2, 3, 4, 5].map(() => <svg aria-hidden="true"><use href="#i-star"/></svg>)}
-                  </p>
-                  <p class="review__text">{r.text}</p>
-                  <button class="review__more" type="button" aria-expanded="false" data-less={t.reviews.less}>{t.reviews.more}</button>
-                  <p class="review__source">
-                    <svg class="review__g" role="img" aria-label={t.reviews.googleLabel}><use href="#i-google"/></svg>
-                    <time datetime={r.date}>{fmt.format(new Date(r.date))}</time>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <button type="button" class="reviews__nav reviews__nav--prev js-story-prev" aria-label={t.reviews.prev}><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
-          <button type="button" class="reviews__nav reviews__nav--next js-story-next" aria-label={t.reviews.next}><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
+      <div data-carousel>
+        <ul class="row reveal" tabindex="0" aria-label={t.reviews.listLabel}>
+          {t.reviews.items.map(r => (
+            <li class="card review">
+              <div class="card__head">
+                <p class="stars" role="img" aria-label={t.reviews.stars}>
+                  {[1, 2, 3, 4, 5].map(() => <svg aria-hidden="true"><use href="#i-star"/></svg>)}
+                </p>
+                <h3>{r.name}</h3>
+              </div>
+              <div>
+                <p class="review__text">{r.text}</p>
+                <button class="review__more" type="button" aria-expanded="false" data-less={t.reviews.less} hidden>{t.reviews.more}</button>
+              </div>
+              <p class="card__meta">
+                <time datetime={r.date}>{fmt.format(new Date(r.date))}</time>
+                <svg class="review__g" role="img" aria-label={t.reviews.googleLabel}><use href="#i-google"/></svg>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div class="arrows">
+          <button type="button" data-prev aria-label={t.reviews.prev}><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+          <button type="button" data-next aria-label={t.reviews.next}><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
         </div>
-        <!-- Puntini: dicono quale recensione si sta guardando e che ce ne sono altre a destra.
-             Li crea main.js, uno per ogni posizione (quanti dipende dalla larghezza dello schermo). -->
-        <div class="dots reviews__dots js-story-dots" data-label={t.reviews.dot} hidden></div>
-        <a class="reviews__all" href={reviewsUrl} target="_blank" rel="noopener">{t.reviews.all}</a>
+      </div>
+
+      <div class="stories__all rails">
+        <a class="pill" href={reviewsUrl} target="_blank" rel="noopener">{t.reviews.all}<Burst /></a>
       </div>
     </section>
 
-    <!-- 6. CERTIFICAZIONI: senza titolo, subito sotto le recensioni -->
+    <!-- 5. CERTIFICAZIONI: senza titolo, subito sotto le recensioni -->
     <section class="certs" id="certificati" aria-label={t.certs.label}>
-      <ul class="certs__list">
-        {t.certs.items.map((c, i) => (
-          <li data-y={(0.3 - i * 0.07).toFixed(2)} data-fade="0.6">
+      <ul class="certs__list reveal">
+        {t.certs.items.map(c => (
+          <li>
             <div class="certs__frame">
               <img src={c.src} width={c.w} height={c.h} loading="lazy" alt={t.certs.alt(c.hoursLabel, c.school)}>
             </div>
-            <p class="certs__meta"><span>{c.hoursLabel}</span><span>{c.year}</span></p>
-            <h3>{c.school}</h3>
+            <p class="card__meta"><span>{c.hoursLabel}</span><span>{c.year}</span></p>
+            <h3 class="statement">{c.school}</h3>
             <p class="certs__place">{c.place}</p>
           </li>
         ))}
       </ul>
     </section>
-
   </main>
 
-  <!-- 7. CONTATTI = PIÈ DI PAGINA (uguale in tutte le pagine): vedi SiteFooter.astro -->
+  <!-- la foto ingrandita: la riempie main.js quando si tocca una delle foto di Nina -->
+  <dialog class="zoom" aria-label={t.media.label}>
+    <img alt="">
+    <form method="dialog"><button class="pill">{t.media.close}<Burst /></button></form>
+  </dialog>
+
+  <!-- 6. CONTATTI = PIÈ DI PAGINA (uguale in tutte le pagine): vedi SiteFooter.astro -->
   <SiteFooter />
 
   <script src="../scripts/main.js"></script>
