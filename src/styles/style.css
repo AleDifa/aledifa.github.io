@@ -190,6 +190,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   /* le scritte della hero salgono una dopo l'altra, un secondo dopo l'immagine */
   .words > *, .hero__text > *, .hero__text::before { animation: write 1.3s var(--ease) calc(1s + var(--i) * .11s) both; }
 }
+/* i testi non ancora raggiunti scorrendo: li fa comparire src/scripts/fade.js */
+.is-waiting { opacity: 0; }
 @keyframes reveal { from { translate: 0 1.25rem; } }
 @keyframes write { from { opacity: 0; translate: 0 7rem; } }
 
