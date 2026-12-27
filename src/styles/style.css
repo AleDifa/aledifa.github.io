@@ -43,6 +43,7 @@
   --rail: 5.5rem;                           /* distanza delle due linee verticali dal bordo */
   --inset: 9.0625rem;                       /* margine dei testi, dentro le linee verticali */
   --air: 8rem;                              /* aria sopra ogni sezione */
+  --air-in: 3.0625rem;                      /* distanza di recensioni e certificati dalle linee verticali */
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -133,10 +134,10 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   transition: background-color .35s, border-color .35s, color .35s;
 }
 .pill .burst { transition: rotate .8s var(--ease); }
-.pill--wide { display: flex; height: 3rem; padding: 0 1.0625rem 0 1.4375rem; }
 @media (hover: hover) {
   .pill:is([href], button):hover, a:hover .pill { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .pill:hover .burst, a:hover .pill .burst { rotate: 90deg; }
+  .pill:hover .burst--moon { rotate: -25deg; }   /* la luna dondola appena, non gira */
 }
 .pill:active { scale: .98; }
 /* "Seguimi su Instagram", con l'icona a colori */
@@ -162,7 +163,7 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .row {
   --gap: 4.25rem;
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
-  grid-template-rows: repeat(4, auto); column-gap: var(--gap);
+  grid-template-rows: repeat(3, auto); column-gap: var(--gap);
   margin: 0 var(--pad); overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scrollbar-width: none;
 }
@@ -173,9 +174,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem;
   padding: 1rem 0 1.05rem; border-top: 1px solid var(--line);
 }
-.card__head > .burst { margin: .2rem 0 0 .05rem; }
 .card h3 { font-size: 1.25rem; line-height: 1.08; letter-spacing: -.02em; text-align: right; text-wrap: balance; }
-.lessons h3 { font-weight: 600; }             /* il nome del corso in grassetto... */
+.lessons h3 { margin-left: auto; font-weight: 600; }   /* il nome del corso in grassetto... */
 .card h3 span { display: block; font-weight: 400; }   /* ...e sotto la frase breve */
 .card__meta {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
@@ -237,9 +237,9 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   overflow: hidden; background: #89c2e1;    /* lo stesso azzurro del cielo */
 }
 .hero__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-/* le parole grandi, nella fascia di cielo sopra le nuvole */
+/* le parole grandi, all'altezza delle nuvole: sopra resta il cielo libero */
 .words {
-  position: absolute; inset: .8rem 0 auto;
+  position: absolute; inset: 5.2rem 0 auto;
   display: flex; align-items: center; justify-content: center; gap: 1.8rem;
   font-size: 5.1rem; line-height: 1; letter-spacing: -.045em; white-space: nowrap;
 }
@@ -272,8 +272,14 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .card figure { position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: var(--mat); }
 .card figure img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
 @media (hover: hover) { .card:hover figure img { scale: 1.03; } }
-.card .pill--wide { margin-top: 1rem; }
 .lessons .card__meta { margin-top: 1.05rem; }
+/* la stellina accanto al nome del corso: un colore per ogni corso */
+.lessons h3 .burst { display: inline-block; width: 1.375rem; height: 1.375rem; margin-right: .45rem; vertical-align: -.3rem; }
+.card:nth-child(1) h3 .burst { color: #4f9a3a; }   /* verde */
+.card:nth-child(2) h3 .burst { color: #1f7cc4; }   /* blu */
+.card:nth-child(3) h3 .burst { color: #f2b21c; }   /* giallo */
+.card:nth-child(4) h3 .burst { color: #cf3b2b; }   /* rosso */
+.card:nth-child(5) h3 .burst { color: #fff; stroke: #b9ad9b; stroke-width: 1; overflow: visible; }   /* bianco, con un filo di contorno */
 
 /* la descrizione lunga: sale dal fondo della foto, su un velo crema */
 .card__more {
@@ -325,38 +331,43 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .zoom form { display: flex; justify-content: flex-end; margin-top: 1rem; }
 
 /* ==================== 4. TESTIMONIANZE ==================== */
-.stories__head { display: grid; justify-items: center; gap: 1.1rem; padding: var(--air) var(--inset) 4.5rem; }
+.stories__head { position: relative; display: grid; justify-items: center; gap: 1.1rem; padding: var(--air) var(--inset) 4.5rem; }
 .stories__g { width: 2.25rem; height: 2.25rem; }
-/* le recensioni stanno tra le due linee verticali: le frecce restano nel margine, senza coprire il testo */
-.stories .row { grid-template-rows: auto 1fr auto; margin-inline: var(--rail); }
+/* le recensioni stanno dentro le due linee verticali, staccate; le frecce restano fuori, nel margine */
+.stories .row { --gap: 3.5rem; grid-template-rows: auto 1fr auto; margin-inline: var(--rail); padding-inline: var(--air-in); scroll-padding-inline: var(--air-in); }
+.stories h3 { font-size: 1.125rem; }
 .stories .arrows [data-prev] { left: calc(var(--rail) / 2 - 1.625rem); }
 .stories .arrows [data-next] { right: calc(var(--rail) / 2 - 1.625rem); }
 .stars { display: flex; gap: .15rem; margin-top: .1rem; color: #f5a623; }   /* giallo delle recensioni Google */
-.stars svg { width: 1.0625rem; height: 1.0625rem; fill: currentColor; }
+.stars svg { width: 1rem; height: 1rem; fill: currentColor; }
 .review__text {
-  font-size: 1.375rem; line-height: 1.16; letter-spacing: -.02em;
+  font-size: 1.1875rem; line-height: 1.25; letter-spacing: -.012em;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden;
 }
 .review.is-open .review__text { display: block; -webkit-line-clamp: unset; line-clamp: none; }
 .review__more { margin-top: .6rem; font-size: 1.0625rem; letter-spacing: -.02em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
-.review .card__meta { margin-top: 1.75rem; align-items: center; color: var(--soft); }
+.review .card__meta { margin-top: 1.75rem; align-items: center; font-size: 1rem; color: var(--soft); }
 .review__g { width: 1.125rem; height: 1.125rem; flex: none; }
 .stories__all { display: flex; justify-content: center; margin-top: 2.5rem; padding: 4rem 0 var(--air); }
 
 /* ==================== 5. CERTIFICAZIONI ==================== */
-.certs { padding: 0 var(--pad) var(--air); }
-.certs__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.certs__frame { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 1.75rem; background: var(--mat); }
-.certs__frame img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.certs .card__meta { margin-top: 1.05rem; color: var(--soft); }
-.certs h3 { margin-top: .9rem; }
-.certs__place { margin-top: .25rem; font-size: 1.0625rem; letter-spacing: -.02em; color: var(--soft); }
+.certs { padding: 0 calc(var(--rail) + var(--air-in)) var(--air); }
+.certs__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
+/* senza bordo: l'ombra segue il foglio e lo stacca dallo sfondo */
+.certs__frame { aspect-ratio: 4 / 3; }
+.certs__frame img {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 .0625rem .125rem rgb(42 33 23 / .22)) drop-shadow(0 .75rem 1.125rem rgb(42 33 23 / .2));
+}
+.certs .card__meta { margin-top: 1.5rem; font-size: 1rem; color: var(--soft); }
+.certs h3 { margin-top: .7rem; font-size: 1.375rem; }
+.certs__place { margin-top: .2rem; font-size: 1rem; letter-spacing: -.02em; color: var(--soft); }
 
 /* ==================== 6. CONTATTI = PIÈ DI PAGINA (tutte le pagine) ==================== */
 /* il cielo con le nuvole a tutta larghezza e, sopra, il riquadro crema con i contatti */
 .site-footer { position: relative; padding: 6.5rem var(--rail); background: #1f80d8; }
 .site-footer__sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.site-footer__card { position: relative; background: var(--bg); }
+.site-footer__card { position: relative; isolation: isolate; background: var(--bg); }
 .site-footer__cols { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 3rem; padding: 4rem 3.5625rem 4.5rem; }
 .site-footer__list { display: grid; gap: .45rem; margin-top: 1.5rem; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -.015em; }
 .site-footer__list a {
@@ -372,14 +383,18 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .site-footer__contact span { display: block; }
 .site-footer__contact a { overflow-wrap: anywhere; }
 
-/* ultima riga: copyright a sinistra, social a destra */
+/* ultima riga: copyright a sinistra, social a destra, in bianco sull'onda verde */
 .site-footer__bottom {
+  --green: #3b7d45;                         /* il verde del Conero */
+  --wave: 12rem;                            /* altezza dell'onda nel punto piu' alto, a destra */
+  position: relative;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
-  padding: 1.4rem 3.5625rem; border-top: 1px solid var(--line);
-  font-size: 1.0625rem; letter-spacing: -.015em; color: var(--soft);
+  padding: 1.4rem 3.5625rem;
+  font-size: 1.0625rem; letter-spacing: -.015em; color: #fff;
 }
+.site-footer__wave { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: var(--wave); fill: var(--green); }
 .socials { display: flex; gap: 1rem; }
-.socials a, .socials span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; color: var(--ink); }
+.socials a, .socials span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; }
 .socials .icon { width: 1.125rem; height: 1.125rem; }
 
 /* Segnaposto per i dati da completare (src/data/contatti.ts) */
@@ -439,18 +454,23 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 
 /* ==================== TABLET ==================== */
 @media (max-width: 1180px) {
-  :root { --inset: 7.5rem; --rail: 4.5rem; }
+  :root { --inset: 7.5rem; --rail: 4.5rem; --air-in: 2rem; }
   /* hero: il cielo si allunga verso l'alto e i testi stanno li', in marrone, sopra la baia */
   .hero { height: auto; min-height: calc(100vh - 4.25rem); min-height: calc(100svh - 4.25rem); }
   .hero__pic { flex: 1 0 auto; display: flex; flex-direction: column; margin: 0 var(--pad); }
   .hero__pic img { position: static; order: 1; flex: 1 1 15rem; min-height: 15rem; height: 0; }
-  .words { position: static; padding-top: 1.1rem; }
+  .words { position: static; padding-top: 2.5rem; }
   .hero__text { position: static; padding: 1rem 5rem 0; color: inherit; text-align: center; }
   .hero__text::before { display: none; }
   .hero__text h1, .hero__text p { max-width: 36rem; margin-inline: auto; text-wrap: balance; }
   .hero__foot { flex: none; }
 
-  .row { --gap: 2rem; }
+  .row, .stories .row { --gap: 2rem; }
+  .certs__list { gap: 2rem; }
+  /* footer: la riga del copyright e' tutta verde e l'onda le sta sopra, cosi' il testo resta sempre sul verde */
+  .site-footer__bottom { --wave: 7rem; background: var(--green); }
+  .site-footer__wave { bottom: calc(100% - 1px); }
+  .site-footer__cols { padding-bottom: 6.5rem; }
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); padding-right: var(--inset); }
   .post-card:first-child a { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; padding-left: 0; }
   .posts { column-gap: 2rem; }
@@ -458,17 +478,16 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 
 /* ==================== MOBILE ==================== */
 @media (max-width: 900px) {
-  :root { --pad: 1rem; --rail: 1.75rem; --inset: 3rem; --air: 4.5rem; }
+  :root { --pad: 1rem; --rail: 1.75rem; --inset: 3rem; --air: 4.5rem; --air-in: 1.25rem; }
   html { font-size: 16px; }
 
   .statement { font-size: 1.5rem; }
   .pill { height: 2.75rem; }
-  .pill--wide { height: 3rem; }
   .arrows button { width: 3rem; height: 3rem; }
   .arrows [data-prev] { left: .5rem; }
   .arrows [data-next] { right: .5rem; }
 
-  /* testata: logo, Prenota, bandiera e menu a tutto schermo */
+  /* testata: logo, bandiera e menu a tutto schermo */
   .header { grid-template-columns: 1fr auto; height: 4rem; }
   .logo { position: relative; z-index: 2; }
   .logo img { height: 2.75rem; }
@@ -492,7 +511,7 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .hero { min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); scroll-margin-top: 4rem; }
   .hero__top { height: 1rem; }
   .hero__pic img { object-position: 42% 0; }
-  .words { padding-top: 1.1rem; gap: .26em; font-size: 8.4vw; }
+  .words { padding-top: 2.25rem; gap: .26em; font-size: 8.4vw; }
   .hero__text { padding: 1.1rem 1.25rem 0; }
   .hero__text h1 { font-size: 1.5rem; }
   .hero__text p { margin-top: .75rem; font-size: 1.125rem; }
@@ -503,8 +522,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 
   /* card: una e un pezzo della successiva, cosi' si capisce che scorrono */
   .row { --gap: 1rem; grid-auto-columns: 76%; margin: 0; padding: 0 var(--pad); scroll-padding-left: var(--pad); }
-  .stories .row { grid-auto-columns: 84%; margin: 0; }
-  /* qui il testo arriva ai bordi: le frecce delle recensioni vanno sotto */
+  /* recensioni: una alla volta tra le due linee, con le frecce sotto */
+  .stories .row { --gap: 2.5rem; grid-auto-columns: 100%; margin: 0 var(--rail); }
   .stories .arrows { display: flex; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
   .stories .arrows button { position: static; translate: none; }
   .stories .arrows button[hidden] { display: grid !important; visibility: hidden; }
@@ -525,8 +544,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .certs__list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 
   .site-footer { padding: 4rem var(--pad); }
-  .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; padding: 2.25rem 1.5rem 2.5rem; }
-  .site-footer__bottom { padding-inline: 1.5rem; }
+  .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; padding: 2.25rem 1.5rem 5.5rem; }
+  .site-footer__bottom { --wave: 5rem; padding-inline: 1.5rem; }
   .site-footer__cols > :last-child { grid-column: 1 / -1; }
 
   .blog .split { padding-block: 2.75rem; row-gap: 1rem; }
@@ -561,7 +580,6 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .stories .row { grid-auto-columns: 60%; }
   .photos button { width: 26vw; }
   .certs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .certs__frame { padding: 1rem; }
   .certs h3 { font-size: 1.25rem; }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; }
 }

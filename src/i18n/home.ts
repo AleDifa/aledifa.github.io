@@ -68,8 +68,6 @@ export const home = {
     lessons: {
       title: 'Lezioni di yoga private e di gruppo',
       book: 'Prenota una lezione',
-      /* il pulsante nelle card */
-      bookShort: 'Prenota',
       stylesLabel: 'Stili di yoga',
       prev: 'Stile precedente',
       next: 'Stile successivo',
@@ -175,7 +173,6 @@ export const home = {
     lessons: {
       title: 'Private and group yoga classes',
       book: 'Book a class',
-      bookShort: 'Book now',
       stylesLabel: 'Yoga styles',
       prev: 'Previous style',
       next: 'Next style',

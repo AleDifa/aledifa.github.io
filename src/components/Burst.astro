@@ -1,4 +1,8 @@
 ---
-/* La stellina a dodici punte: accanto ai testi dei pulsanti, nelle card e come divisore */
+/* La stellina a dodici punte: accanto ai testi dei pulsanti, nelle card e come divisore.
+   Con icon="sun" o icon="moon" al suo posto c'e' un sole o una luna, stessa grandezza e colore
+   (i disegni sono in src/layouts/Base.astro). */
+interface Props { icon?: 'burst' | 'sun' | 'moon' }
+const { icon = 'burst' } = Astro.props;
 ---
-<svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-burst"/></svg>
+<svg class:list={['burst', icon !== 'burst' && `burst--${icon}`]} viewBox="0 0 24 24" aria-hidden="true"><use href={`#i-${icon}`}/></svg>

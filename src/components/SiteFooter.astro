@@ -1,7 +1,7 @@
 ---
 /* Piè di pagina di tutte le pagine (home e blog), che e' anche la sezione Contatti:
    il cielo con le nuvole (public/img/hero-cielo*.webp) e, sopra, un riquadro crema con tre colonne
-   (link rapidi, stili di yoga, recapiti), copyright e social.
+   (link rapidi, stili di yoga, recapiti) e, in fondo, l'onda verde del Conero con copyright e social.
    I recapiti sono in src/data/contatti.ts, i testi in src/i18n/ui.ts (footer)
    e i nomi degli stili in src/i18n/home.ts. */
 import Todo from './Todo.astro';
@@ -74,6 +74,10 @@ const styles = homeText[lang].lessons.styles;
     </div>
 
     <div class="site-footer__bottom">
+      <!-- L'onda verde: colore e altezza in style.css (--green, --wave) -->
+      <svg class="site-footer__wave" viewBox="0 0 1654 251" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 246C60 165 200 122 390 122C600 122 780 196 970 196C1240 196 1380 10 1654 0V251H0Z"/>
+      </svg>
       <p>© {year} Nina Yoga · {t.place}. {f.rights}</p>
       <!-- I social senza link (src/data/contatti.ts) si vedono ma non sono cliccabili -->
       <ul class="socials">
