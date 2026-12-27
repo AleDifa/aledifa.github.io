@@ -132,6 +132,10 @@ const schema = {
             </li>
           ))}
         </ul>
+        <!-- solo su telefono e tablet, dove le foto scorrono di lato -->
+        <div class="dots dots--photos" data-dots>
+          {t.media.photos.map((_, i) => <button type="button" aria-label={`${t.media.dot} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+        </div>
         <a class="pill pill--insta" href={contatti.instagram || undefined} target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram-color"/></svg>{t.media.instagram}</a>
       </div>
     </section>
@@ -165,6 +169,10 @@ const schema = {
             </li>
           ))}
         </ul>
+        <!-- su telefono e tablet i puntini prendono il posto delle frecce -->
+        <div class="dots dots--reviews" data-dots>
+          {t.reviews.items.map((_, i) => <button type="button" aria-label={`${t.reviews.dot} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+        </div>
         <div class="arrows">
           <button type="button" data-prev aria-label={t.reviews.prev}><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
           <button type="button" data-next aria-label={t.reviews.next}><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>

@@ -42,17 +42,49 @@ $$('.card__toggle').forEach(btn => {
   });
 });
 
-/* ---------------- 3. Foto di Nina: si aprono intere ---------------- */
-const zoom = $('.zoom');
+/* ---------------- 3. Foto di Nina: si aprono intere ----------------
+   Si clicca una foto e cresce fino al centro; si clicca di nuovo (o fuori, o "Chiudi", o Esc)
+   e torna al suo posto. L'animazione la fa il browser (view transition); dove manca, si apre e basta. */
+const zoom = $('.zoom'), big = $('img', zoom);
+let small;   // la foto piccola da cui si e' partiti
+function morph(from, to, change) {
+  if (!document.startViewTransition || calm.matches) return change();
+  from.style.viewTransitionName = 'photo';
+  document.startViewTransition(async () => {
+    from.style.viewTransitionName = '';
+    await change();
+    to.style.viewTransitionName = 'photo';
+  }).finished.finally(() => { to.style.viewTransitionName = ''; });
+}
 $$('[data-zoom]').forEach(btn => btn.addEventListener('click', () => {
-  const from = $('img', btn), to = $('img', zoom);
-  to.src = from.src;
-  to.width = from.getAttribute('width');
-  to.height = from.getAttribute('height');
-  to.alt = btn.getAttribute('aria-label').replace(/^.*?: /, '');
-  zoom.showModal();
+  small = $('img', btn);
+  morph(small, big, async () => {
+    big.src = small.src;
+    big.width = small.getAttribute('width');
+    big.height = small.getAttribute('height');
+    big.alt = btn.getAttribute('aria-label').replace(/^.*?: /, '');
+    zoom.showModal();
+    await big.decode().catch(() => {});
+  });
 }));
-zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });   // toccando fuori si chiude
+const shut = e => { e.preventDefault(); if (zoom.open) morph(big, small, () => zoom.close()); };
+zoom.addEventListener('click', shut);
+zoom.addEventListener('cancel', shut);   // tasto Esc o "indietro" del telefono
+
+/* ---------------- Puntini ---------------- */
+const mark = (dots, i) => dots.forEach((d, n) => (n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+/* sotto le foto e le recensioni, sul telefono: seguono la fila (l'elemento subito prima) mentre scorre,
+   e toccandone uno si va a quella foto */
+$$('[data-dots]').forEach(nav => {
+  const row = nav.previousElementSibling, items = [...row.children], dots = [...nav.children];
+  const mid = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+  dots.forEach((d, i) => d.addEventListener('click', () =>
+    row.scrollBy({ left: mid(items[i]) - mid(row), behavior: calm.matches ? 'auto' : 'smooth' })));
+  row.addEventListener('scroll', () => {
+    const max = row.scrollWidth - row.clientWidth;
+    if (max > 0) mark(dots, Math.round(row.scrollLeft / max * (items.length - 1)));
+  }, { passive: true });
+});
 
 /* ---------------- 4. Le tre immagini di Nina ----------------
    Cambiano ogni 3 secondi, solo quando si vedono; col mouse sopra si fermano.
@@ -69,7 +101,7 @@ function show(i) {
     if (n === i && seen && !calm.matches) { el.currentTime = 0; el.play().catch(() => {}); }
     else el.pause();
   });
-  dots.forEach((d, n) => (n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+  mark(dots, i);
 }
 function run() {
   clearInterval(timer);

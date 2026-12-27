@@ -133,6 +133,7 @@ export const home = {
       title: 'Testimonianze e Certificazioni',
       all: 'Leggi tutte le recensioni',
       listLabel: 'Elenco scorrevole delle recensioni',
+      dot: 'Vai alla recensione',   /* i puntini, per lo screen reader */
       googleLabel: 'Recensione Google',
       stars: '5 stelle su 5',
       more: 'Leggi di più',
@@ -238,6 +239,7 @@ export const home = {
       title: 'Testimonials and Certifications',
       all: 'Read all reviews',
       listLabel: 'Scrollable list of reviews',
+      dot: 'Go to review',
       googleLabel: 'Google review',
       stars: '5 out of 5 stars',
       more: 'Read more',

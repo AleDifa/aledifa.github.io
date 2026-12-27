@@ -312,6 +312,7 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .dots button { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; }
 .dots button::before { content: ''; width: .625rem; height: .625rem; border-radius: 50%; border: 1px solid var(--ink); transition: background-color .3s; }
 .dots button[aria-current]::before { background: var(--ink); }
+.dots--photos, .dots--reviews { display: none; }   /* si vedono solo dove la fila scorre: vedi MOBILE */
 
 /* la riga orizzontale sopra le sezioni, larga quanto le foto grandi */
 .nina__photos::after, .stories__head::after {
@@ -327,8 +328,11 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 /* la foto intera, sopra la pagina */
 .zoom { max-width: none; max-height: none; padding: 1rem; border: 0; background: var(--bg); color: var(--ink); }
 .zoom::backdrop { background: rgb(42 33 23 / .72); }
-.zoom img { width: auto; height: auto; max-width: calc(100vw - 4rem); max-height: calc(100svh - 9rem); }
+.zoom img { width: auto; height: auto; max-width: calc(100vw - 4rem); max-height: calc(100svh - 9rem); cursor: zoom-out; }
 .zoom form { display: flex; justify-content: flex-end; margin-top: 1rem; }
+/* la foto che cresce e poi torna al suo posto */
+::view-transition-group(photo) { overflow: clip; animation-duration: .5s; animation-timing-function: var(--ease); }
+::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; animation-duration: .25s; }
 
 /* ==================== 4. TESTIMONIANZE ==================== */
 .stories__head { position: relative; display: grid; justify-items: center; gap: 1.1rem; padding: var(--air) var(--inset) 4.5rem; }
@@ -346,7 +350,7 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 }
 .review.is-open .review__text { display: block; -webkit-line-clamp: unset; line-clamp: none; }
 .review__more { margin-top: .6rem; font-size: 1.0625rem; letter-spacing: -.02em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
-.review .card__meta { margin-top: 1.75rem; align-items: center; font-size: 1rem; color: var(--soft); }
+.review .card__meta { margin-top: .8rem; align-items: center; font-size: 1rem; color: var(--soft); }
 .review__g { width: 1.125rem; height: 1.125rem; flex: none; }
 .stories__all { display: flex; justify-content: center; margin-top: 2.5rem; padding: 4rem 0 var(--air); }
 
@@ -493,10 +497,12 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .logo img { height: 2.75rem; }
   .header__actions { position: relative; z-index: 2; gap: .875rem; padding-right: .5rem; }
   .lang { width: 2.125rem; height: 2.125rem; }
-  .burger { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 2.75rem; height: 2.75rem; }
-  .burger span { width: 1.375rem; height: 1.5px; background: currentColor; transition: rotate .4s var(--ease), translate .4s var(--ease); }
-  .burger[aria-expanded=true] span:first-child { rotate: 45deg; translate: 0 3.75px; }
-  .burger[aria-expanded=true] span:last-child { rotate: -45deg; translate: 0 -3.75px; }
+  .burger { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5.75px; width: 2.75rem; height: 2.75rem; }
+  .burger span { width: 1.375rem; height: 1.25px; background: currentColor; transition: rotate .4s var(--ease), translate .4s var(--ease), opacity .2s; }
+  /* menu aperto: la linea in mezzo sparisce e le altre due formano la X */
+  .burger[aria-expanded=true] span:first-child { rotate: 45deg; translate: 0 7px; }
+  .burger[aria-expanded=true] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded=true] span:last-child { rotate: -45deg; translate: 0 -7px; }
   .nav {
     position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh;
     flex-direction: column; justify-content: center; padding: 4rem var(--pad) 2rem;
@@ -522,26 +528,31 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 
   /* card: una e un pezzo della successiva, cosi' si capisce che scorrono */
   .row { --gap: 1rem; grid-auto-columns: 76%; margin: 0; padding: 0 var(--pad); scroll-padding-left: var(--pad); }
-  /* recensioni: una alla volta tra le due linee, con le frecce sotto */
+  .lessons h3 { margin-left: 0; text-align: left; }   /* nome del corso e frase a sinistra */
+  /* recensioni: una alla volta tra le due linee, con i puntini sotto al posto delle frecce */
   .stories .row { --gap: 2.5rem; grid-auto-columns: 100%; margin: 0 var(--rail); }
-  .stories .arrows { display: flex; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
-  .stories .arrows button { position: static; translate: none; }
-  .stories .arrows button[hidden] { display: grid !important; visibility: hidden; }
+  .stories .card { grid-template-rows: auto auto auto; scroll-snap-align: center; }   /* la data sta subito sotto il testo */
+  .stories .arrows { display: none; }
+  .dots--reviews { display: flex; margin-top: 1.25rem; }
 
   .split { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
-  .nina__photos .statement { padding: 0 var(--inset); }
+  .nina__photos .statement { align-self: flex-start; padding: 0 var(--inset); text-align: left; }
   .photos {
-    justify-content: flex-start; gap: .625rem; margin: 2.5rem 0; padding: 0 var(--pad);
-    overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none;
+    justify-content: flex-start; gap: .625rem; margin: 2.5rem 0 .75rem; padding: 0 var(--pad);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
   .photos::-webkit-scrollbar { display: none; }
-  .photos li { flex: none; scroll-snap-align: start; }
-  .photos button { width: 42vw; max-width: 14rem; }
+  .photos li { flex: none; scroll-snap-align: center; }
+  .photos button { width: 42vw; }
+  .dots--photos { display: flex; margin: 0 0 1.5rem; }
+  .zoom { padding: .625rem; }
+  .zoom img { max-width: calc(100vw - 2.25rem); }
 
   .stories__head { padding-bottom: 3rem; }
-  .stories__all { padding-top: 2.5rem; }
+  .stories__all { margin-top: 0; padding-top: 1.75rem; }
 
   .certs__list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+
 
   .site-footer { padding: 4rem var(--pad); }
   .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; padding: 2.25rem 1.5rem 5.5rem; }
@@ -578,7 +589,6 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .words { font-size: 8vw; }
   .row { grid-auto-columns: 42%; }
   .stories .row { grid-auto-columns: 60%; }
-  .photos button { width: 26vw; }
   .certs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   .certs h3 { font-size: 1.25rem; }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; }
