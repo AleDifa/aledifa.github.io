@@ -1,43 +1,25 @@
 /* ------------------------------------------------------------------
    Misure prese dal riferimento, riportate a 1440px di larghezza: 1rem = 16px a 1440,
    e cresce/cala con lo schermo cosi' le proporzioni restano identiche.
-   Tutto su fondo crema, un solo marrone per i testi, righe sottili, angoli vivi.
+   Sezioni a colori alterni, crema e sabbia; un solo marrone per i testi, righe sottili, angoli vivi.
 ------------------------------------------------------------------- */
 @font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/newsreader.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/newsreader-semibold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/newsreader-italic.woff2') format('woff2');
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Quicksand';                 /* tondo e morbido, con le lettere del logo */
+  src: url('/fonts/quicksand.woff2') format('woff2');
+  font-weight: 300 700;
   font-display: swap;
 }
 
 :root {
-  --bg: #f2eadf;                            /* crema dello sfondo */
-  --mat: #e8dfd1;                           /* crema piu' scuro: dietro foto e certificati */
-  --ink: #2a2117;                           /* marrone scuro dei testi */
-  --soft: #62584a;                          /* marrone piu' chiaro: testi secondari */
-  --line: #dad2c5;                          /* righe e bordi */
+  --bg: #f8f0e2;                            /* crema: hero, lezioni e foto di Nina */
+  --sand: #ecd9b8;                          /* sabbia: Conosci Nina, recensioni, certificati e pie' di pagina */
+  --ochre: #d9a552;                         /* ocra: il pulsante "Prenota" */
+  --mat: #e6d6ba;                           /* dietro alle foto mentre si caricano */
+  --ink: #3a2a1b;                           /* marrone dei testi */
+  --soft: #6b5640;                          /* marrone piu' chiaro: testi secondari */
+  --line: rgb(58 42 27 / .15);              /* righe e bordi */
 
-  --serif: 'Newsreader', 'Times New Roman', serif;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Quicksand', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --pad: 1.875rem;                          /* margine di foto, card e righe orizzontali */
   --rail: 5.5rem;                           /* distanza delle due linee verticali dal bordo */
@@ -62,14 +44,15 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  line-height: 1.4;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; font-weight: 400; }
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; font-weight: inherit; }
 ul { list-style: none; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -83,15 +66,9 @@ a, button, label, summary, [role=button] { cursor: pointer; }
 .skip {
   position: absolute; left: 1rem; top: -5rem; z-index: 20;
   padding: .75rem 1.25rem; border-radius: 99px;
-  background: var(--ink); color: var(--bg); font-family: var(--sans); font-size: .9375rem;
+  background: var(--ink); color: var(--bg); font-family: var(--font); font-size: .9375rem;
 }
 .skip:focus { top: 1rem; }
-
-/* testo nascosto alla vista, ma letto da lettori di schermo e Google */
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
-  clip-path: inset(50%); white-space: nowrap; border: 0;
-}
 
 .icon {
   width: 1rem; height: 1rem; flex: none;
@@ -102,12 +79,12 @@ a, button, label, summary, [role=button] { cursor: pointer; }
 
 /* ---------- Elementi ricorrenti ---------- */
 
-/* il testo del sito: titoli e frasi hanno tutti questa stessa misura, giustificati */
+/* frasi in evidenza; i titoli (h2) sono un po' piu' grandi */
 .statement {
-  font-size: 1.6875rem; line-height: 1.08; letter-spacing: -.022em;
-  text-align: justify;
+  font-size: 1.5625rem; line-height: 1.28;
+  text-wrap: pretty;
 }
-h1.statement, h2.statement, h3.statement { text-align: left; }
+h1.statement, h2.statement { font-size: 2.125rem; line-height: 1.2; text-wrap: balance; }
 .statement--center, h2.statement--center { text-align: center; text-wrap: balance; }
 
 /* le due linee verticali, dietro al contenuto */
@@ -129,8 +106,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .pill {
   display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem;
   height: 2.5rem; padding: 0 .9375rem 0 1.0625rem;
-  border: 1px solid #cfc5b5; border-radius: 99px;
-  font-family: var(--sans); font-size: .9375rem; font-weight: 500; letter-spacing: -.045em; white-space: nowrap;
+  border: 1px solid rgb(58 42 27 / .28); border-radius: 99px;
+  font-family: var(--font); font-size: .9375rem; font-weight: 500; letter-spacing: -.03em; white-space: nowrap;
   transition: background-color .35s, border-color .35s, color .35s;
 }
 .pill .burst { transition: rotate .8s var(--ease); }
@@ -140,8 +117,10 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .pill:hover .burst--moon { rotate: -25deg; }   /* la luna dondola appena, non gira */
 }
 .pill:active { scale: .98; }
+/* il pulsante principale, pieno */
+.pill--main { background: var(--ochre); border-color: var(--ochre); }
 /* "Seguimi su Instagram", con l'icona a colori */
-.pill--insta { height: 3.25rem; padding: 0 1.5rem 0 1.125rem; gap: .625rem; font-size: 1.0625rem; }
+.pill--insta { height: 3.25rem; padding: 0 1.5rem 0 1.125rem; gap: .625rem; font-size: 1rem; }
 .pill--insta .icon { width: 1.625rem; height: 1.625rem; stroke-width: 1.9; }
 
 /* frecce tonde dei caroselli, a cavallo dei due bordi della fila; --mid = meta' altezza delle foto (main.js) */
@@ -172,14 +151,14 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .card { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; align-content: start; min-width: 0; scroll-snap-align: start; }
 .card__head {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem;
-  padding: 1rem 0 1.05rem; border-top: 1px solid var(--line);
+  padding: 1rem 0 1.05rem;
 }
-.card h3 { font-size: 1.25rem; line-height: 1.08; letter-spacing: -.02em; text-align: right; text-wrap: balance; }
-.lessons h3 { margin-left: auto; font-weight: 600; }   /* il nome del corso in grassetto... */
-.card h3 span { display: block; font-weight: 400; }   /* ...e sotto la frase breve */
+.card h3 { font-size: 1.1875rem; line-height: 1.28; text-align: right; text-wrap: balance; }
+.lessons h3 { margin-inline: auto; font-weight: 700; text-align: center; }   /* il nome del corso in grassetto, al centro... */
+.card h3 span { display: block; font-weight: 500; }   /* ...e sotto la frase breve */
 .card__meta {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  font-size: 1.0625rem; line-height: 1.2; letter-spacing: -.02em;
+  font-size: 1rem; line-height: 1.4;
 }
 
 /* card e foto salgono appena mentre si scorre (solo nei browser che lo sanno fare) */
@@ -203,8 +182,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   height: 4.25rem; border-bottom: 1px solid var(--line);
 }
 .logo { justify-self: start; display: flex; align-items: center; margin-left: var(--pad); }
-.logo img { width: auto; height: 3.25rem; }
-.nav { display: flex; font-size: 1.1875rem; letter-spacing: -.02em; }
+.logo img { width: auto; height: 3.5rem; }
+.nav { display: flex; font-size: 1.125rem; }
 .nav a { position: relative; display: grid; place-items: center; width: min(8.75rem, 9vw); }
 .nav a + a::before { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: .5rem; background: var(--line); }
 .nav a::after {
@@ -243,8 +222,9 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .words {
   position: absolute; inset: 5.2rem 0 auto;
   display: flex; align-items: center; justify-content: center; gap: 1.8rem;
-  font-size: 5.1rem; line-height: 1; letter-spacing: -.045em; white-space: nowrap;
+  font-size: 5.1rem; line-height: 1; letter-spacing: -.03em; white-space: nowrap;
 }
+.words em { font-style: normal; }
 .words .burst { width: .4em; height: .4em; }
 .words > :nth-child(1) { --i: 0; }
 .words > :nth-child(2) { --i: 1; }
@@ -253,28 +233,32 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .words > :nth-child(5) { --i: 4; }
 /* il titolo vero della pagina e la frase, sul blu del mare. L'ombra sfumata scurisce appena
    l'acqua dietro al testo, cosi' il bianco si legge bene */
-.hero__text { position: absolute; left: 3.5rem; top: calc(var(--w) * .158); color: #fff; }
+.hero__text { position: absolute; left: 3rem; top: calc(var(--w) * .155); color: #fff; }
 .hero__text::before {
   --i: 5;
   content: ''; position: absolute; z-index: -1; inset: -1.2rem -5rem -4.5rem -7rem;
   background: radial-gradient(closest-side, rgb(5 48 92 / .5), rgb(5 48 92 / .38) 50%, transparent);
 }
 .hero__text { isolation: isolate; }
-.hero__text h1 { --i: 6; max-width: 25rem; font-size: 2.375rem; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
-.hero__text p { --i: 8; max-width: 22.5rem; margin-top: 1rem; font-size: 1.3125rem; line-height: 1.18; letter-spacing: -.015em; text-wrap: pretty; }
+.hero__text h1 { --i: 6; max-width: 27rem; font-size: 2rem; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.hero__text p { --i: 8; max-width: 19rem; margin-top: .8rem; font-size: 1.0625rem; line-height: 1.35; text-shadow: 0 0 .6rem rgb(5 48 92 / .75); text-wrap: pretty; }
 
 .hero__foot { flex: 1 0 auto; display: grid; place-items: center; padding: .9rem var(--inset); }
-.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.25rem; font-size: 1.25rem; line-height: 1.1; letter-spacing: -.02em; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.25rem; font-size: 1.1875rem; line-height: 1.3; }
 .facts li { display: flex; align-items: center; gap: 1.25rem; }
 
 /* ==================== 2. LEZIONI ==================== */
-.lessons { padding-bottom: 4rem; scroll-margin-top: calc(1.5rem - var(--air)); }
-/* spazio tra la hero e le card, con le due linee verticali che proseguono */
-.lessons::before { content: ''; display: block; height: var(--air); margin: 0 var(--rail); border-inline: 1px solid var(--line); }
+/* stesso fondo della hero. Le due linee verticali arrivano da li' e passano dietro alle card: restano ferme
+   mentre la fila scorre, ma non toccano ne' le foto ne' le scritte (vedi sotto, "stacco") */
+.lessons { --gap-line: 2rem; padding-bottom: calc(var(--air) - var(--gap-line)); scroll-margin-top: calc(2rem - var(--air)); }
+.lessons__head { padding: var(--air) var(--inset) 1.5rem; text-align: center; }
+/* stacco: il colore del fondo copre la linea dal nome del corso fino a --gap-line dopo "Scopri di piu'" */
+.lessons .card__head { background: var(--bg); }
+.lessons .card__meta { padding: 1.05rem 0 var(--gap-line); background: var(--bg); }
+.lessons__head h2 { font-size: 5.1rem; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
 .card figure { position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: var(--mat); }
 .card figure img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
 @media (hover: hover) { .card:hover figure img { scale: 1.03; } }
-.lessons .card__meta { margin-top: 1.05rem; }
 /* la stellina accanto al nome del corso: un colore per ogni corso */
 .lessons h3 .burst { display: inline-block; width: 1.375rem; height: 1.375rem; margin-right: .45rem; vertical-align: -.3rem; }
 .card:nth-child(1) h3 .burst { color: #4f9a3a; }   /* verde */
@@ -289,8 +273,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   display: grid; grid-template-rows: 0fr; visibility: hidden;
   transition: grid-template-rows .6s var(--ease), visibility 0s .6s;
 }
-.card__more > div { min-height: 0; overflow: hidden; background: rgb(242 234 223 / .96); }
-.card__more p { padding: 1.4rem 1.5rem 1.5rem; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -.012em; }
+.card__more > div { min-height: 0; overflow: hidden; background: rgb(248 240 226 / .96); }
+.card__more p { padding: 1.4rem 1.5rem 1.5rem; font-size: 1.125rem; line-height: 1.5; }
 .card.is-open .card__more { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .6s var(--ease), visibility 0s; }
 .card.is-open .card__more > div { overflow-y: auto; }
 .card__toggle { letter-spacing: inherit; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
@@ -298,15 +282,18 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 
 /* ==================== 3. CONOSCI NINA ==================== */
 .nina { scroll-margin-top: calc(3rem - var(--air)); }
-.nina .split { padding-block: var(--air); }
-.nina__who { margin-top: 1rem; font-size: 1.25rem; line-height: 1.15; letter-spacing: -.02em; color: var(--soft); }
+.nina .split { padding-block: var(--air); background: var(--sand); }
+/* la biografia e' piu' alta delle foto: titolo e foto restano in vista mentre si legge */
+.nina .split > :first-child { position: sticky; top: 2.5rem; align-self: start; }
+.nina__bio { max-width: 33rem; font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; }
+.nina__who { text-wrap: balance; margin-top: 1rem; font-size: 1.1875rem; line-height: 1.35; color: var(--soft); }
 .nina__photos {
   display: flex; flex-direction: column; align-items: center;
   padding: var(--air) 0;
 }
 /* le tre immagini di Nina, una sopra l'altra: si vede quella con .is-on; sotto i puntini */
-.portraits { width: min(100%, 25rem); margin-top: 1.75rem; }
-.portraits__stage { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--mat); }
+.portraits { width: min(100%, 30rem); margin-top: 1.75rem; }
+.portraits__stage { position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: var(--mat); }
 .portraits__stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
 .portraits__stage > .is-on { opacity: 1; }
 .dots { display: flex; justify-content: center; margin-top: .5rem; }
@@ -316,13 +303,9 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .dots button[aria-current]::before { background: var(--ink); }
 .dots--photos, .dots--reviews { display: none; }   /* si vedono solo dove la fila scorre: vedi MOBILE */
 
-/* la riga orizzontale sopra le sezioni, larga quanto le foto grandi */
-.nina__photos::after, .stories__head::after {
-  content: ''; position: absolute; inset: 0 var(--pad); border-top: 1px solid var(--line); pointer-events: none;
-}
 .nina__photos .statement { max-width: 36rem; padding: 0 1rem; }
 /* la fascia delle foto interrompe le linee verticali, come nel riferimento */
-.photos { display: flex; justify-content: center; gap: 1rem; width: 100%; margin: 3.75rem 0; background: var(--bg); }
+.photos { display: flex; justify-content: center; gap: 1rem; width: 100%; margin: 2.65rem 0; padding: 1.1rem 0; background: var(--bg); }
 .photos button { display: block; width: 10.375rem; aspect-ratio: 1; overflow: hidden; background: var(--mat); cursor: zoom-in; }
 .photos img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
 @media (hover: hover) { .photos button:hover img { scale: 1.05; } }
@@ -337,21 +320,24 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 ::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; animation-duration: .25s; }
 
 /* ==================== 4. TESTIMONIANZE ==================== */
+.stories, .certs { background: var(--sand); }
+/* le linee verticali si interrompono dove scorrono le recensioni, poi riprendono */
+.stories [data-carousel] { background: var(--sand); }
 .stories__head { position: relative; display: grid; justify-items: center; gap: 1.1rem; padding: var(--air) var(--inset) 4.5rem; }
 .stories__g { width: 2.25rem; height: 2.25rem; }
 /* le recensioni stanno dentro le due linee verticali, staccate; le frecce restano fuori, nel margine */
 .stories .row { --gap: 3.5rem; grid-template-rows: auto 1fr auto; margin-inline: var(--rail); padding-inline: var(--air-in); scroll-padding-inline: var(--air-in); }
-.stories h3 { font-size: 1.125rem; }
+.stories h3 { font-size: 1.0625rem; }
 .stories .arrows [data-prev] { left: calc(var(--rail) / 2 - 1.625rem); }
 .stories .arrows [data-next] { right: calc(var(--rail) / 2 - 1.625rem); }
 .stars { display: flex; gap: .15rem; margin-top: .1rem; color: #f5a623; }   /* giallo delle recensioni Google */
 .stars svg { width: 1rem; height: 1rem; fill: currentColor; }
 .review__text {
-  font-size: 1.1875rem; line-height: 1.25; letter-spacing: -.012em;
+  font-size: 1.125rem; line-height: 1.5;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden;
 }
 .review.is-open .review__text { display: block; -webkit-line-clamp: unset; line-clamp: none; }
-.review__more { margin-top: .6rem; font-size: 1.0625rem; letter-spacing: -.02em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.review__more { margin-top: .6rem; font-size: 1rem; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
 .review .card__meta { margin-top: .8rem; align-items: center; font-size: 1rem; color: var(--soft); }
 .review__g { width: 1.125rem; height: 1.125rem; flex: none; }
 .stories__all { display: flex; justify-content: center; margin-top: 2.5rem; padding: 4rem 0 var(--air); }
@@ -366,16 +352,18 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   filter: drop-shadow(0 .0625rem .125rem rgb(42 33 23 / .22)) drop-shadow(0 .75rem 1.125rem rgb(42 33 23 / .2));
 }
 .certs .card__meta { margin-top: 1.5rem; font-size: 1rem; color: var(--soft); }
-.certs h3 { margin-top: .7rem; font-size: 1.375rem; }
-.certs__place { margin-top: .2rem; font-size: 1rem; letter-spacing: -.02em; color: var(--soft); }
+.certs h3 { margin-top: .7rem; font-size: 1.25rem; }
+.certs__place { margin-top: .2rem; font-size: 1rem; color: var(--soft); }
 
 /* ==================== 6. CONTATTI = PIÈ DI PAGINA (tutte le pagine) ==================== */
-/* il cielo con le nuvole a tutta larghezza e, sopra, il riquadro crema con i contatti */
-.site-footer { position: relative; padding: 6.5rem var(--rail); background: #1f80d8; }
-.site-footer__sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* fondo sabbia e, sopra, il riquadro crema con i contatti */
+.site-footer { padding: 6.5rem var(--rail) 0; background: var(--sand); }   /* la pagina finisce con l'onda verde */
+/* nella home continua la sezione dei certificati: le linee verticali arrivano fino al riquadro */
+.zoom + .site-footer { padding-top: 0; }
+.site-footer h2.statement { font-size: 1.5rem; }
 .site-footer__card { position: relative; isolation: isolate; background: var(--bg); }
 .site-footer__cols { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 3rem; padding: 4rem 3.5625rem 4.5rem; }
-.site-footer__list { display: grid; gap: .45rem; margin-top: 1.5rem; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -.015em; }
+.site-footer__list { display: grid; gap: .45rem; margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.4; }
 .site-footer__list a {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size .6s var(--ease);
@@ -396,7 +384,7 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   position: relative;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
   padding: 1.4rem 3.5625rem;
-  font-size: 1.0625rem; letter-spacing: -.015em; color: #fff;
+  font-size: 1rem; color: #fff;
 }
 .site-footer__wave { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: var(--wave); fill: var(--green); }
 .socials { display: flex; gap: 1rem; }
@@ -407,7 +395,7 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .todo {
   display: inline-block; padding: .2em .55em; vertical-align: middle;
   border: 1px dashed #a07800; border-radius: .35rem; background: #ffe45c; color: #3d2f00;
-  font-family: var(--sans); font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; white-space: nowrap;
+  font-family: var(--font); font-size: .75rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; white-space: nowrap;
 }
 
 /* ==================== BLOG ==================== */
@@ -417,41 +405,41 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 .post-card figure { aspect-ratio: 5 / 4; overflow: hidden; background: var(--mat); }
 .post-card img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
 @media (hover: hover) { .post-card a:hover img { scale: 1.03; } }
-.post-card__meta, .article__meta { font-size: 1.0625rem; letter-spacing: -.02em; color: var(--soft); }
+.post-card__meta, .article__meta { font-size: 1rem; color: var(--soft); }
 .post-card__meta { margin-top: 1.05rem; }
 .post-card h2 { margin-top: .8rem; text-wrap: balance; }
-.post-card__text { margin-top: .8rem; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.015em; }
+.post-card__text { margin-top: .8rem; font-size: 1.1875rem; line-height: 1.5; }
 .post-card .pill { margin-top: 1.5rem; }
 /* l'articolo piu' recente: foto grande a sinistra e testo a destra, sotto una riga */
 .post-card:first-child { grid-column: 1 / -1; padding-top: 4rem; border-top: 1px solid var(--line); }
 .post-card:first-child a { display: grid; grid-template-columns: 34.5rem minmax(0, 33.375rem); gap: 5.625rem; padding-left: 3.0625rem; }
 .post-card:first-child figure { aspect-ratio: 1; }
 .post-card:first-child .post-card__meta { margin-top: 0; }
-.post-card:first-child h2 { margin-top: 1rem; font-size: 2.75rem; line-height: 1.02; letter-spacing: -.03em; }
-.post-card:first-child .post-card__text { margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.2; }
+.post-card:first-child h2 { margin-top: 1rem; font-size: 2.5625rem; line-height: 1.12; letter-spacing: -.02em; }
+.post-card:first-child .post-card__text { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.4; }
 
 .article { padding-bottom: 7rem; }
 .article__head { padding: 3.5rem var(--inset) 4rem; text-align: center; }
-.article__back { font-size: 1.0625rem; letter-spacing: -.02em; color: var(--soft); }
+.article__back { font-size: 1rem; color: var(--soft); }
 .article__back:hover { color: var(--ink); }
 .article__meta { margin-top: 2.5rem; }
-.article__title { max-width: 44rem; margin: .9rem auto 0; font-size: 3.5rem; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
-.article__lead { max-width: 38rem; margin: 1.5rem auto 0; font-size: 1.375rem; line-height: 1.22; letter-spacing: -.018em; text-wrap: pretty; }
+.article__title { max-width: 44rem; margin: .9rem auto 0; font-size: 3.25rem; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.article__lead { max-width: 38rem; margin: 1.5rem auto 0; font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; }
 .article__cover { margin: 0 var(--pad); aspect-ratio: 1376 / 735; overflow: hidden; background: var(--mat); }
 .article__cover img { width: 100%; height: 100%; object-fit: cover; }
 
-.prose { max-width: 40rem; margin: 4.5rem auto 0; font-size: 1.3125rem; line-height: 1.5; letter-spacing: -.008em; }
+.prose { max-width: 40rem; margin: 4.5rem auto 0; font-size: 1.25rem; line-height: 1.65; }
 .prose > * + * { margin-top: 1.1em; }
-.prose h2 { margin-top: 2em; font-size: 2rem; line-height: 1.08; letter-spacing: -.025em; }
+.prose h2 { margin-top: 2em; font-size: 1.875rem; line-height: 1.28; }
 .prose h2 + * { margin-top: .7em; }
 .prose ul { list-style: disc; padding-left: 1.1em; }
 .prose li + li { margin-top: .35em; }
 .prose li::marker { color: var(--soft); }
-.prose strong { font-weight: 600; }
+.prose strong { font-weight: 700; }
 .prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .prose blockquote {
   margin-block: 2em; padding: 1.5rem 0; border-block: 1px solid var(--line);
-  font-size: 1.6875rem; line-height: 1.12; letter-spacing: -.022em; text-align: center; text-wrap: balance;
+  font-size: 1.5625rem; line-height: 1.35; text-align: center; text-wrap: balance;
 }
 .article__end {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
@@ -466,8 +454,9 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .hero__pic { flex: 1 0 auto; display: flex; flex-direction: column; margin: 0 var(--pad); }
   .hero__pic img { position: static; order: 1; flex: 1 1 15rem; min-height: 15rem; height: 0; }
   .words { position: static; padding-top: 2.5rem; }
-  .hero__text { position: static; padding: 1rem 5rem 0; color: inherit; text-align: center; }
+  .hero__text { position: static; padding: 1.5rem 5rem 0; color: inherit; text-align: center; }
   .hero__text::before { display: none; }
+  .hero__text p { text-shadow: none; line-height: 1.45; }
   .hero__text h1, .hero__text p { max-width: 36rem; margin-inline: auto; text-wrap: balance; }
   .hero__foot { flex: none; }
 
@@ -487,7 +476,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   :root { --pad: 1rem; --rail: 1.75rem; --inset: 3rem; --air: 4.5rem; --air-in: 1.25rem; }
   html { font-size: 16px; }
 
-  .statement { font-size: 1.5rem; }
+  .statement { font-size: 1.375rem; }
+  h1.statement, h2.statement { font-size: 1.75rem; }
   .pill { height: 2.75rem; }
   .arrows button { width: 3rem; height: 3rem; }
   .arrows [data-prev] { left: .5rem; }
@@ -508,29 +498,31 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .nav {
     position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh;
     flex-direction: column; justify-content: center; padding: 4rem var(--pad) 2rem;
-    background: var(--bg); font-size: 2.25rem; letter-spacing: -.03em;
+    background: var(--bg); font-size: 2.0625rem; letter-spacing: -.02em;
     opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;
   }
   .nav.is-open { opacity: 1; visibility: visible; }
-  .nav a { display: block; width: 100%; padding: .8rem 0; border-top: 1px solid var(--line); line-height: 1.1; }
+  .nav a { display: block; width: 100%; padding: .8rem 0; border-top: 1px solid var(--line); line-height: 1.3; }
   .nav a:last-child { border-bottom: 1px solid var(--line); }
   .nav a::before, .nav a::after { display: none; }
 
   .hero { min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); scroll-margin-top: 4rem; }
   .hero__top { height: 1rem; }
   .hero__pic img { object-position: 42% 0; }
-  .words { padding-top: 2.25rem; gap: .26em; font-size: 8.4vw; }
+  .words { padding-top: 2.25rem; gap: .26em; font-size: 7.8vw; }
   .hero__text { padding: 1.1rem 1.25rem 0; }
-  .hero__text h1 { font-size: 1.5rem; }
-  .hero__text p { margin-top: .75rem; font-size: 1.125rem; }
+  .hero__text h1 { font-size: 1.375rem; }
+  .hero__text p { margin-top: .75rem; font-size: 1rem; }
   .hero__foot { padding: .9rem 1rem; }
-  .facts { gap: .3rem .6rem; font-size: 1.0625rem; }
+  .facts { gap: .3rem .6rem; font-size: 1rem; }
   .facts li { gap: .6rem; }
   .facts .burst { width: .75rem; height: .75rem; }
 
   /* card: una e un pezzo della successiva, cosi' si capisce che scorrono */
   .row { --gap: 1rem; grid-auto-columns: 76%; margin: 0; padding: 0 var(--pad); scroll-padding-left: var(--pad); }
-  .lessons h3 { margin-left: 0; text-align: left; }   /* nome del corso e frase a sinistra */
+  .lessons__head { padding-bottom: 1.25rem; text-align: left; }
+  .lessons__head h2 { font-size: 2.75rem; }
+  .lessons h3 { margin-inline: 0; text-align: left; }   /* nome del corso e frase a sinistra */
   /* recensioni: una alla volta tra le due linee, con i puntini sotto al posto delle frecce */
   .stories .row { --gap: 2.5rem; grid-auto-columns: 100%; margin: 0 var(--rail); }
   .stories .card { grid-template-rows: auto auto auto; scroll-snap-align: center; }   /* la data sta subito sotto il testo */
@@ -538,9 +530,10 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .dots--reviews { display: flex; margin-top: 1.25rem; }
 
   .split { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
+  .nina .split > :first-child { position: static; }
   .nina__photos .statement { align-self: flex-start; padding: 0 var(--inset); text-align: left; }
   .photos {
-    justify-content: flex-start; gap: .625rem; margin: 2.5rem 0 .75rem; padding: 0 var(--pad);
+    justify-content: flex-start; gap: .625rem; margin: 1.4rem 0 0; padding: 1.1rem var(--pad);
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
   .photos::-webkit-scrollbar { display: none; }
@@ -556,7 +549,8 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .certs__list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 
 
-  .site-footer { padding: 4rem var(--pad); }
+  .site-footer { padding: 4rem var(--pad) 0; }
+  .zoom + .site-footer { padding-top: 0; }
   .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; padding: 2.25rem 1.5rem 5.5rem; }
   .site-footer__bottom { --wave: 5rem; padding-inline: 1.5rem; }
   .site-footer__cols > :last-child { grid-column: 1 / -1; }
@@ -566,19 +560,18 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
   .post-card:first-child { padding-top: 1rem; }
   .post-card:first-child a { display: block; }
   .post-card:first-child .post-card__meta { margin-top: 1.05rem; }
-  .post-card:first-child h2 { font-size: 2.125rem; }
+  .post-card:first-child h2 { font-size: 2rem; }
   .article { padding-bottom: 4.5rem; }
   .article__head { padding-block: 2.5rem; }
-  .article__title { font-size: 2.375rem; }
-  .article__lead { font-size: 1.25rem; }
+  .article__title { font-size: 2.1875rem; }
+  .article__lead { font-size: 1.1875rem; }
   .article__cover { aspect-ratio: 4 / 3; }
   .prose, .article__end { margin-inline: var(--pad); }
-  .prose { margin-top: 2.5rem; font-size: 1.25rem; }
+  .prose { margin-top: 2.5rem; font-size: 1.1875rem; }
 }
 
-/* telefono: righe corte, quindi niente testo giustificato (lascerebbe buchi tra le parole) */
+/* telefono */
 @media (max-width: 599px) {
-  .statement:not(.statement--center) { text-align: left; text-wrap: pretty; }
   .facts li:last-child .burst { display: none; }   /* va a capo da solo */
 }
 
@@ -586,13 +579,14 @@ h1.statement, h2.statement, h3.statement { text-align: left; }
 @media (min-width: 600px) and (max-width: 900px) {
   :root { --pad: 1.5rem; --rail: 3.25rem; --inset: 5.5rem; }
   .hero__text { padding-inline: 5rem; }
-  .hero__text h1 { font-size: 2rem; }
-  .hero__text p { font-size: 1.25rem; }
+  .hero__text h1 { font-size: 1.875rem; }
+  .hero__text p { font-size: 1.1875rem; }
   .words { font-size: 8vw; }
+  .lessons__head h2 { font-size: 3.5rem; }
   .row { grid-auto-columns: 42%; }
   .stories .row { grid-auto-columns: 60%; }
   .certs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .certs h3 { font-size: 1.25rem; }
+  .certs h3 { font-size: 1.1875rem; }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; }
 }
 

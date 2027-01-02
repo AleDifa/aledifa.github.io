@@ -8,7 +8,7 @@ const RISE = '1.75rem';   // quanto salgono
 
 /* quali testi: la hero no, ha gia' la sua animazione */
 const TEXTS = `
-  .lessons .card__head,
+  .lessons__head h2, .lessons .card__head,
   .nina .split h2, .nina__who, .split__text > *, .nina__photos > .statement, .pill--insta,
   .stories__head > *, .review > *, .stories__all > *,
   .certs .card__meta, .certs h3, .certs__place,
@@ -17,10 +17,12 @@ const TEXTS = `
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const waiting = new Map();   // elemento da osservare -> i testi che fa comparire
+  const contacts = document.querySelector('.site-footer__cols > :last-child');
   document.querySelectorAll(TEXTS).forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return;   // gia' in vista all'apertura (o piu' su): resta com'e'
     /* nelle file che scorrono di lato basta che si veda la fila, cosi' sfogliando i testi ci sono gia' */
-    const trigger = el.closest('.row, .site-footer__bottom') || el;
+    /* l'ultima riga della pagina compare insieme ai contatti: sta sul bordo dello schermo, da sola non scatterebbe */
+    const trigger = el.closest('.row') || (el.closest('.site-footer__bottom') ? contacts : el);
     waiting.set(trigger, [...(waiting.get(trigger) || []), el]);
     el.classList.add('is-waiting');
   });

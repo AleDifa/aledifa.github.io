@@ -33,7 +33,7 @@ const other = lang === 'it' ? 'en' : 'it';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <meta name="theme-color" content="#f2eadf">
+  <meta name="theme-color" content="#f8f0e2">
   {site && (
     <>
       <link rel="canonical" href={here}>
@@ -53,8 +53,7 @@ const other = lang === 'it' ? 'en' : 'it';
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <a class="skip" href={skip}>{ui[lang].skip}</a>

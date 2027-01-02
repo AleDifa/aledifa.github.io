@@ -21,14 +21,17 @@ $$('[data-carousel]').forEach(box => {
   const go = dir => row.scrollBy({ left: dir * step(), behavior: calm.matches ? 'auto' : 'smooth' });
   const update = () => {
     const mid = ($('figure', row) || row).getBoundingClientRect();
-    box.style.setProperty('--mid', `${mid.top + mid.height / 2 - box.getBoundingClientRect().top}px`);
+    /* misurata dentro la fila: cosi' non conta se in quel momento la fila sta ancora salendo (.reveal) */
+    box.style.setProperty('--mid', `${row.offsetTop + mid.top - row.getBoundingClientRect().top + mid.height / 2}px`);
     prev.hidden = row.scrollLeft < 5;
     next.hidden = row.scrollLeft > row.scrollWidth - row.clientWidth - 5;
   };
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
   row.addEventListener('scroll', update, { passive: true });
-  new ResizeObserver(update).observe(row);
+  const resized = new ResizeObserver(update);   // la fila, e il riquadro: se il titolo va a capo le frecce si spostano
+  resized.observe(row);
+  resized.observe(box);
 });
 
 /* ---------------- 2. Card delle lezioni ----------------

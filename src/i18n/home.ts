@@ -60,13 +60,13 @@ export const home = {
     words: ['NINA', 'Yoga', 'ANCONA'],
     heroAlt: 'Illustrazione della baia di Portonovo: il mare turchese, la spiaggia con le case bianche e i boschi del Conero',
     /* Titolo principale della pagina (h1): cosa e dove */
-    heroTitle: 'Lezioni di yoga ad Ancona e nel Parco del Conero',
+    heroTitle: "Lezioni di yoga ad Ancona nel Parco del Conero alla Torre del Poggio",
     /* come: tre informazioni brevi sotto l'illustrazione */
     heroFacts: ['Private e di gruppo', 'Tutti i livelli', "All'aperto, tra mare e colline"],
-    heroText: "Lezioni di yoga tra il mare e la collina del Parco del Conero, una pratica che ti aiuta a trovare stabilità e calma, radicando corpo e mente nell'abbraccio della natura.",
+    heroText: "Pratichiamo all'aperto, in mezzo alla natura, in un posto con vista sul mare, sulle colline e sul tramonto. Le lezioni sono private o di gruppo e vanno bene per tutti i livelli, anche se non hai mai provato. Se vuoi saperne di più contattami, ti racconto tutto volentieri.",
 
     lessons: {
-      title: 'Lezioni di yoga private e di gruppo',
+      title: 'LEZIONI disponibili',
       book: 'Prenota una lezione',
       stylesLabel: 'Stili di yoga',
       prev: 'Stile precedente',
@@ -114,8 +114,10 @@ export const home = {
       lead: "Dalla ginnastica agonistica all'India, passando per Bali e Copenaghen: un viaggio che oggi continua nel Parco del Conero.",
       role: 'Insegnante di Hatha, Vinyasa e Yin',
       bio: [
-        "Ho scoperto lo yoga a 18 anni con l'acro-yoga, dopo dieci anni di ginnastica agonistica. Mi sono formata tra Copenaghen, Bali e Rishikesh, insegnando lungo la strada in Australia e in Danimarca.",
-        'Oggi sono tornata in Italia, in un piccolo borgo nel Parco del Conero a due passi dal mare, per far nascere una piccola comunità di yoga. Se ti va, unisciti a me!',
+        "Ho scoperto lo yoga a 18 anni con l'acro-yoga, quasi per gioco. Venivo da dieci anni di ginnastica agonistica e sul tappetino ho trovato un equilibrio nuovo.",
+        "Poi sono partita con lo zaino in spalla e ho praticato con insegnanti diversi in giro per il mondo. Durante il primo lockdown vivevo su un'isola messicana: tra un workshop di yoga e uno di meditazione ho capito che volevo insegnare.",
+        "Ho completato la prima formazione di 200 ore online, a Copenaghen, e ho continuato a Bali con Vinyasa e Yin. Ho iniziato a insegnare mentre vivevo in Australia, poi ho tenuto lezioni di stili diversi in uno studio di Copenaghen. A marzo 2024 ho completato un corso intensivo di 300 ore a Rishikesh, in India.",
+        "Oggi sono tornata in Italia, in un piccolo borgo nel Parco del Conero, a pochi minuti dalla spiaggia di Portonovo. Qui vorrei far nascere una piccola comunità di yoga, aperta a chiunque abbia voglia di scoprire questo posto bellissimo e trovare un po' di pace.",
       ],
       instagram: 'Seguimi su Instagram',
       zoom: 'Ingrandisci la foto',   /* per lo screen reader */
@@ -167,12 +169,12 @@ export const home = {
 
     words: ['NINA', 'Yoga', 'ANCONA'],
     heroAlt: 'Illustration of Portonovo bay: turquoise sea, the beach with its white houses and the woods of Mount Conero',
-    heroTitle: 'Yoga classes in Ancona and the Conero Park',
+    heroTitle: "Yoga classes in Ancona, in the Conero Park, at Torre del Poggio",
     heroFacts: ['Private & group', 'All levels', 'Outdoors, between sea and hills'],
-    heroText: 'Yoga classes between the sea and the hills of the Conero Park: a practice that helps you find stability and calm, grounding body and mind in the embrace of nature.',
+    heroText: "We practise outdoors, surrounded by nature, in a place that looks out over the sea, the hills and the sunset. Classes are private or in a group and suit every level, even if you have never tried yoga before. If you would like to know more, get in touch: I will be happy to tell you about it.",
 
     lessons: {
-      title: 'Private and group yoga classes',
+      title: 'Available CLASSES',
       book: 'Book a class',
       stylesLabel: 'Yoga styles',
       prev: 'Previous style',
@@ -220,8 +222,10 @@ export const home = {
       lead: 'From competitive gymnastics to India, by way of Bali and Copenhagen: a journey that continues today in the Conero Park.',
       role: 'Hatha, Vinyasa and Yin teacher',
       bio: [
-        'I discovered yoga at 18 through acro-yoga, after ten years of competitive gymnastics. I trained in Copenhagen, Bali and Rishikesh, teaching along the way in Australia and Denmark.',
-        "Today I am back in Italy, in a small village in the Conero Park a stone's throw from the sea, to grow a small yoga community. If you feel like it, join me!",
+        'I discovered yoga at 18 through acro-yoga, almost as a game. I had ten years of competitive gymnastics behind me, and on the mat I found a new balance.',
+        "Then I set off with a backpack, practising with different teachers around the world. During the first lockdown I was living on a Mexican island: between yoga and meditation workshops, I realised I wanted to teach.",
+        'I completed my first 200-hour training online, in Copenhagen, and carried on in Bali with Vinyasa and Yin. I started teaching while living in Australia, then taught different styles in a studio in Copenhagen. In March 2024 I completed an intensive 300-hour course in Rishikesh, India.',
+        "Today I am back in Italy, in a small village in the Conero Park, a few minutes from Portonovo beach. I would love to grow a small yoga community here, open to anyone who wants to discover this beautiful place and find a little peace.",
       ],
       instagram: 'Follow me on Instagram',
       zoom: 'Enlarge photo',

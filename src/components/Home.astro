@@ -67,10 +67,10 @@ const schema = {
       </div>
     </section>
 
-    <!-- 2. LEZIONI: tre card in vista su cinque, le altre con le frecce tonde (o col dito).
-         Il titolo della sezione c'e' per i lettori di schermo e Google, ma non si vede. -->
-    <section class="lessons" id="lezioni" data-carousel>
-      <h2 class="visually-hidden">{t.lessons.title}</h2>
+    <!-- 2. LEZIONI: titolo grande al centro, come le parole della hero, poi tre card in vista
+         su cinque, le altre con le frecce tonde (o col dito). Le linee verticali restano ferme dietro. -->
+    <section class="lessons rails" id="lezioni" aria-labelledby="lessons-title" data-carousel>
+      <div class="lessons__head"><h2 id="lessons-title">{t.lessons.title}</h2></div>
       <ul class="row reveal" tabindex="0" aria-label={t.lessons.stylesLabel}>
         {t.lessons.styles.map(s => (
           <li class="card">
@@ -116,8 +116,8 @@ const schema = {
           </div>
         </div>
         <div class="split__text">
-          {t.media.bio.map(p => <p class="statement">{p}</p>)}
-          <a class="pill" href={telHref}>{t.lessons.book}<Burst icon="sun" /></a>
+          {t.media.bio.map((p, i) => <p class={i === 0 ? 'statement' : 'nina__bio'}>{p}</p>)}
+          <a class="pill pill--main" href={telHref}>{t.lessons.book}<Burst icon="sun" /></a>
         </div>
       </div>
 
@@ -141,7 +141,7 @@ const schema = {
     </section>
 
     <!-- 4. TESTIMONIANZE (recensioni Google): titolo centrato con la G di Google, poi tre colonne.
-         Le due linee verticali corrono lungo tutta la sezione e quella dopo; il contenuto sta dentro. -->
+         Le due linee verticali si interrompono dove scorrono le recensioni e poi riprendono. -->
     <section class="stories rails" id="recensioni" aria-labelledby="stories-title">
       <div class="stories__head">
         <h2 class="statement statement--center" id="stories-title">{t.reviews.title}</h2>

@@ -1,6 +1,6 @@
 ---
 /* Piè di pagina di tutte le pagine (home e blog), che e' anche la sezione Contatti:
-   il cielo con le nuvole (public/img/hero-cielo*.webp) e, sopra, un riquadro crema con tre colonne
+   fondo sabbia e, sopra, un riquadro crema con tre colonne
    (link rapidi, stili di yoga, recapiti) e, in fondo, l'onda verde del Conero con copyright e social.
    I recapiti sono in src/data/contatti.ts, i testi in src/i18n/ui.ts (footer)
    e i nomi degli stili in src/i18n/home.ts. */
@@ -28,10 +28,6 @@ const quick = [
 const styles = homeText[lang].lessons.styles;
 ---
 <footer class="site-footer" id="contatti">
-  <img class="site-footer__sky" src="/img/hero-cielo.webp"
-    srcset="/img/hero-cielo-800.webp 800w, /img/hero-cielo-1200.webp 1200w, /img/hero-cielo.webp 1920w"
-    sizes="100vw" width="1920" height="1056" loading="lazy" decoding="async" alt="">
-
   <div class="site-footer__card">
     <div class="site-footer__cols">
       <nav aria-labelledby="footer-quick">
